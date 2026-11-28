@@ -1,5 +1,9 @@
 # Changelog
 
+## Edgepedia 2.1 docs & tools digest sync — 2026-11-28
+- Updated `README.md` and `skills/edgepedia/SKILL.md` for Edgepedia 2.1.0 (full Simplified Chinese coverage of all 519,064 articles with over 2.8 million in-text links, and over 719,000 stored translations across 31 languages).
+- Synced `server.json` `ai.edgechat/tools-sha256` to match the live `lang`-enabled `fetch` tool listing served by `https://www.edgepedia.org/mcp`.
+
 ## Google ADK example — 2026-11-28
 - Added [`examples/google_adk.py`](examples/google_adk.py) and a Google ADK `McpToolset` (`StreamableHTTPConnectionParams`) quick-start snippet in `README.md`, verified live against `https://www.edgepedia.org/mcp`.
 
