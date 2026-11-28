@@ -1,6 +1,6 @@
 {
   "name": "edgepedia",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Search and read Edgepedia, a free encyclopedia by Biostate AI with citations across 519,000+ articles in 31 languages. No key.",
   "mcpServers": {
     "edgepedia": {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3 (2026-11-28)
+- Republished `ai.edgechat/edgepedia` 1.2.3 to the Official MCP Registry with the live `lang`-enabled `fetch` tool digest (`ai.edgechat/tools-sha256: 6e3f5de63d12070b74829511828b50dd6bd3f64ef806a8f38eee567dc3d4bb86`) across `server.json`, `plugin.json`, and `gemini-extension.json`.
+- Added explicit untrusted-data security guidance to `skills/edgepedia/SKILL.md` and `glama.json` maintainer verification.
+
 ## Edgepedia 2.1 docs & tools digest sync — 2026-11-28
 - Updated `README.md` and `skills/edgepedia/SKILL.md` for Edgepedia 2.1.0 (full Simplified Chinese coverage of all 519,064 articles with over 2.8 million in-text links, and over 719,000 stored translations across 31 languages).
 - Synced `server.json` `ai.edgechat/tools-sha256` to match the live `lang`-enabled `fetch` tool listing served by `https://www.edgepedia.org/mcp`.

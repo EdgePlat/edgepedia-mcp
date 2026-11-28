@@ -3,7 +3,7 @@
   "name": "ai.edgechat/edgepedia",
   "title": "Edgepedia",
   "description": "Search and read Edgepedia, a free and growing encyclopedia with citations. No key.",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "websiteUrl": "https://www.edgepedia.org/developers",
   "repository": {
     "url": "https://github.com/EdgePlat/edgepedia-mcp",
