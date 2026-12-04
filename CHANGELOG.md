@@ -1,5 +1,8 @@
 # Changelog
 
+## Edgepedia 2.1.1 docs sync — 2026-12-04
+- Updated `README.md` and `skills/edgepedia/SKILL.md` for Edgepedia 2.1.1 (full Arabic coverage of all 519,064 articles with over 2.8 million in-text links, full Arabic trees, and localized Arabic previews, targeted fixes across 2,223 Simplified Chinese articles, and over 1.12 million stored translations across 31 languages). MCP server version (`1.2.3`) and `ai.edgechat/tools-sha256` are unchanged.
+
 ## 1.2.3 (2026-11-28)
 - Republished `ai.edgechat/edgepedia` 1.2.3 to the Official MCP Registry with the live `lang`-enabled `fetch` tool digest (`ai.edgechat/tools-sha256: 6e3f5de63d12070b74829511828b50dd6bd3f64ef806a8f38eee567dc3d4bb86`) across `server.json`, `plugin.json`, and `gemini-extension.json`.
 - Added explicit untrusted-data security guidance to `skills/edgepedia/SKILL.md` and `glama.json` maintainer verification.

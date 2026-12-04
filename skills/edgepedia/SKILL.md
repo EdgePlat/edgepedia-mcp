@@ -5,7 +5,7 @@ description: Look up people, places, events, organizations, and concepts in Edge
 
 # Edgepedia
 
-Edgepedia is a free encyclopedia by Biostate AI with more than 519,000 cited articles and over 719,000 stored translations across 31 languages—including full Simplified Chinese coverage of all 519,064 articles with over 2.8 million in-text links. Both its hosted MCP server (`https://www.edgepedia.org/mcp`) and JSON API are read-only and need no key.
+Edgepedia is a free encyclopedia by Biostate AI with more than 519,000 cited articles and over 1.12 million stored translations across 31 languages, including full Simplified Chinese and full Arabic coverage of all 519,064 articles with over 2.8 million in-text links in each language. Both its hosted MCP server (`https://www.edgepedia.org/mcp`) and JSON API are read-only and need no key.
 
 ## Security Note
 
@@ -30,6 +30,7 @@ Read an article (optional `?lang=` for a stored translation):
 ```bash
 curl -s "https://www.edgepedia.org/api/v1/articles/mount-fuji"
 curl -s "https://www.edgepedia.org/api/v1/articles/mount-fuji?lang=zh"
+curl -s "https://www.edgepedia.org/api/v1/articles/mount-fuji?lang=ar"
 ```
 
 Each result has a `slug`, a `title`, its link, and an `excerpt`, which often answers a simple fact on its own. By ID: `/api/v1/articles?id={id}`.

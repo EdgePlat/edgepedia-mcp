@@ -10,9 +10,9 @@ The official MCP server for [Edgepedia](https://www.edgepedia.org), a free encyc
 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.edgechat/edgepedia) as `ai.edgechat/edgepedia` and in the [Gemini CLI Extension Gallery](https://geminicli.com/extensions).
 
-## Edgepedia 2.1
+## Edgepedia 2.1.1
 
-[Edgepedia 2.1.0](https://www.edgepedia.org/edgepedia/updates#2.1.0) (November 28, 2026) expands Simplified Chinese coverage to all 519,064 articles across all 7 topics, with over 2.8 million Chinese in-text links and over 719,000 stored translations across 31 languages (full corpora for additional languages are arriving over the coming weeks). Pass `lang` on the `fetch` tool (or `?lang=` on `/api/v1/articles/{slug}`) to retrieve a stored translation when available.
+[Edgepedia 2.1.1](https://www.edgepedia.org/edgepedia/updates#2.1.1) (December 4, 2026) expands Arabic coverage to all 519,064 articles across all 7 topics (alongside full Simplified Chinese coverage from [Edgepedia 2.1.0](https://www.edgepedia.org/edgepedia/updates#2.1.0)), with over 2.8 million in-text links in each language, full Arabic topic and geography trees, localized Arabic previews, targeted quality and link fixes across 2,223 Simplified Chinese articles, and over 1.12 million stored translations across 31 languages (full corpora for additional languages are arriving over the coming weeks). Pass `lang` on the `fetch` tool (or `?lang=` on `/api/v1/articles/{slug}`) to retrieve a stored translation when available.
 
 The underlying English corpus is [Edgepedia 1.9.2](https://www.edgepedia.org/edgepedia/updates#1.9.2) (November 11, 2026), holding 519,064 articles with corrected references, uniform Simplified Chinese, and mention counts for better search ranking.
 
