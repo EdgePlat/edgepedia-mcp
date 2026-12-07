@@ -1,5 +1,8 @@
 # Changelog
 
+## README — 2026-12-07
+- The README names Edgepedia 2.1.2 (December 7, 2026) as the current release: «Edgepedia 2.1.2 fixed 19,982 articles based on user-reported bugs.» The server itself is unchanged.
+
 ## Edgepedia 2.1.1 docs sync — 2026-12-04
 - Updated `README.md` and `skills/edgepedia/SKILL.md` for Edgepedia 2.1.1 (full Arabic coverage of all 519,064 articles with over 2.8 million in-text links, full Arabic trees, and localized Arabic previews, targeted fixes across 2,223 Simplified Chinese articles, and over 1.12 million stored translations across 31 languages). MCP server version (`1.2.3`) and `ai.edgechat/tools-sha256` are unchanged.
 
