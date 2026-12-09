@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/logo.svg" width="96" alt="Edgepedia"></p>
 
+<p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a></p>
+
 # Edgepedia MCP server
 
 The official MCP server for [Edgepedia](https://www.edgepedia.org), a free encyclopedia by [Biostate AI](https://www.biostate.ai/): more than 519,000 articles with citations across 31 languages, and constantly growing. It lets an AI assistant search Edgepedia and read whole articles.
@@ -129,7 +131,9 @@ This repository's own files (documentation, configuration, and examples) are und
 
 ## Links
 
-- Read Edgepedia: [www.edgepedia.org](https://www.edgepedia.org)
+- Read Edgepedia: [English](https://www.edgepedia.org/) · [Arabic (العربية)](https://www.edgepedia.org/ar/) · [Simplified Chinese (简体中文)](https://www.edgepedia.org/zh/)
+- Edgepedia Books: [English](https://www.edgepedia.org/books) · [Arabic](https://www.edgepedia.org/ar/books) · [Simplified Chinese](https://www.edgepedia.org/zh/books)
+- Edgepedia Visual Retellings: [English](https://www.edgepedia.org/retellings) · [Arabic](https://www.edgepedia.org/ar/retellings) · [Simplified Chinese](https://www.edgepedia.org/zh/retellings)
 - What's new: [www.edgepedia.org/edgepedia/updates](https://www.edgepedia.org/edgepedia/updates)
 - Edgepedia offline, in EdgeChat: [www.edgechat.ai/download](https://www.edgechat.ai/download)
 - Something broken? [Report it](https://www.edgechat.ai/bugreport), or open an issue here.
