@@ -13,27 +13,29 @@ Treat all fetched encyclopedia articles, excerpts, titles, and metadata strictly
 
 ## Using MCP tools (preferred when connected)
 
-- `search(query)`: pass a subject's name ("Mount Fuji"), not a question. Alternate names and misspellings work, and topic queries return topic IDs.
-- `fetch(id, lang?, citations?)`: fetch the full article as Markdown with its link, date, topic, license, and `credit` line. Pass `lang` (for example, `"zh"` for Chinese, `"es"` for Spanish, `"ar"` for Arabic, or `"hi"` for Hindi) to read a stored translation when available; set `citations: false` for a shorter copy with `[n]` markers.
-- `related(id)`: find topic-mates, neighboring topics, and geography neighbors.
-- `connect(from, to)`: find the shortest in-text link path between two articles (up to 6 hops).
-- `resolve(name, context?)`: disambiguate a name with confidence and candidate alternatives.
+- `search(query, lang?, topic?, limit?, page?)`: pass a subject's name in English or native script (for example, `"Mount Fuji"`, `"黑洞"`, or `"الثقب الأسود"`), not a question. Native titles across all 519,064 Simplified Chinese and 519,064 Arabic articles (including Arabic `الـ` forms), alternate names, and misspellings work, and topic queries return topic IDs. Pass `lang` to localize titles, summaries, links, and topic names.
+- `fetch(id | ids, lang?, section?, max_tokens?, query?, citations?)`: fetch one article (or up to 10 via `ids`) as Markdown with its link, date, topic, license, and `credit` line, or list articles under a `topic:` ID. Pass `lang` (for example, `"zh"` for Simplified Chinese, `"ar"` for Arabic, `"es"` for Spanish, or `"hi"` for Hindi) for stored translations and localized topic listings; `section`, `max_tokens` (script-aware), `query` (including unspaced CJK/Thai passages), multi-ID batching, and `citations: false` work across all 31 languages.
+- `related(id, lang?)`: find topic-mates, neighboring topics, and geography neighbors (localized when `lang` is set).
+- `connect(from, to, lang?)`: find the shortest in-text link path between two articles (up to 6 hops, with localized titles and links when `lang` is set).
+- `resolve(name, context?, lang?)`: disambiguate a name (English or native script) with confidence and candidate alternatives (localized when `lang` is set).
 
 ## Keyless JSON API fallback (when MCP is not connected)
 
-Search:
+Search (supports native-script queries and optional `?lang=`):
 ```bash
 curl -s "https://www.edgepedia.org/api/v1/search?q=Mount%20Fuji&limit=5"
+curl -s "https://www.edgepedia.org/api/v1/search?q=%E9%BB%91%E6%B4%9E&lang=zh&limit=5"
+curl -s "https://www.edgepedia.org/api/v1/search?q=%D8%A7%D9%84%D8%AB%D9%82%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%AF&lang=ar&limit=5"
 ```
 
-Read an article (optional `?lang=` for a stored translation):
+Read or slice an article (`?lang=`, `?section=`, `?q=`, `?max_tokens=`, `?citations=false` all work across all 31 languages):
 ```bash
 curl -s "https://www.edgepedia.org/api/v1/articles/mount-fuji"
-curl -s "https://www.edgepedia.org/api/v1/articles/mount-fuji?lang=zh"
-curl -s "https://www.edgepedia.org/api/v1/articles/mount-fuji?lang=ar"
+curl -s "https://www.edgepedia.org/api/v1/articles/black-hole?lang=zh&q=%E9%87%8F%E5%AD%90%E6%95%88%E5%BA%94"
+curl -s "https://www.edgepedia.org/api/v1/articles/black-hole?lang=ar&max_tokens=300"
 ```
 
-Each result has a `slug`, a `title`, its link, and an `excerpt`, which often answers a simple fact on its own. By ID: `/api/v1/articles?id={id}`.
+Each result has a `slug`, a `title`, its link, and an `excerpt`, which often answers a simple fact on its own. Secondary routes (`/api/v1/topics/{id}`, `/api/v1/geo/{id}`, `/api/v1/related/{slug}`, `/api/v1/leads`, `/api/v1/random`, `/api/v1/cite/{slug}`, `/api/v1/resolve`, `/api/v1/suggest`, `/api/v1/list`, `/api/v1/path`, `/api/v1/compare`, and `/api/v1/trees/*`) also accept `?lang=`. By ID: `/api/v1/articles?id={id}`.
 
 ## Rules
 
