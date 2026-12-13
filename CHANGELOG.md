@@ -1,10 +1,13 @@
 # Changelog
 
+## 1.2.4 (2026-12-12)
+- Bumped `ai.edgechat/edgepedia` to `1.2.4` across `server.json`, `plugin.json`, and `gemini-extension.json`, and republished to the Official MCP Registry with `ai.edgechat/tools-sha256: 430cc00e278b0bc111efd5410363769d2509ef5ae3378a8f7296ef4d33fc344f` for the multilingual MCP, API, and search parity update below.
+
 ## Multilingual MCP, API, and search parity — 2026-12-12
 - Added optional `lang` support across all five MCP tools (`search`, `fetch` including `topic:` listings, `related`, `connect`, and `resolve`), all core REST `/api/v1/*` routes, and A2A search.
 - Upgraded non-English `fetch` slicing across all 31 languages: unspaced-script (Chinese, Japanese, Korean, and Thai) passage matching (`query`), Devanagari combining-mark preservation, Arabic definite-article `الـ` matching, and script-aware `max_tokens` budgeting.
 - Rebuilt the live search index (`search_index_v3_full`) to index all 519,064 Simplified Chinese and 519,064 Arabic preview titles alongside English and alternate names (with Arabic `الـ` fallback).
-- Updated `README.md` (removing the stale "Optional (English)" restriction), `README.ar.md`, `README.zh-CN.md`, `skills/edgepedia/SKILL.md`, and `server.json` (`ai.edgechat/tools-sha256: 430cc00e278b0bc111efd5410363769d2509ef5ae3378a8f7296ef4d33fc344f`; package version remains `1.2.3`).
+- Updated `README.md` (removing the stale "Optional (English)" restriction), `README.ar.md`, `README.zh-CN.md`, `skills/edgepedia/SKILL.md`, and `server.json` (`ai.edgechat/tools-sha256: 430cc00e278b0bc111efd5410363769d2509ef5ae3378a8f7296ef4d33fc344f`; package version initially remained `1.2.3` pending the `1.2.4` registry publish).
 
 ## README — 2026-12-07
 - The README names Edgepedia 2.1.2 (December 7, 2026) as the current release: «Edgepedia 2.1.2 fixed 19,982 articles based on user-reported bugs.» The server itself is unchanged.
