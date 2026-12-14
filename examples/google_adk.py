@@ -18,7 +18,7 @@ from google.adk.agents import LlmAgent
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 
 EDGEPEDIA_MCP_URL = "https://www.edgepedia.org/mcp"
-DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.7-flash")
+DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 
 
 def build_agent(model: str = DEFAULT_MODEL) -> tuple[LlmAgent, McpToolset]:

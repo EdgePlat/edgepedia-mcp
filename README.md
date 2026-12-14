@@ -8,7 +8,7 @@ The official MCP server for [Edgepedia](https://www.edgepedia.org), a free encyc
 
 **Address:** `https://www.edgepedia.org/mcp` (Streamable HTTP). No key, no sign-up, read-only.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23121636.svg)](https://doi.org/10.5281/zenodo.23121636)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23121635.svg)](https://doi.org/10.5281/zenodo.23121635)
 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.edgechat/edgepedia) as `ai.edgechat/edgepedia` and in the [Gemini CLI Extension Gallery](https://geminicli.com/extensions).
 
@@ -35,18 +35,18 @@ Inspect [the API root](https://www.edgepedia.org/api/v1) for current `corpus_ver
 claude mcp add --transport http edgepedia https://www.edgepedia.org/mcp
 ```
 
-**Claude (web and desktop):** Settings → Connectors → Add custom connector → `https://www.edgepedia.org/mcp`
+**Claude (web and desktop):** Customize → Connectors → + Add → Add custom connector → `https://www.edgepedia.org/mcp` (on Team and Enterprise plans, an Owner adds it in Organization settings → Connectors)
 
-**ChatGPT** (paid plans): turn on Developer mode (Settings → Security and login), then Plugins → + → New Plugin → Server URL `https://www.edgepedia.org/mcp`, Authentication: No Auth. In a chat, type `@Edgepedia`.
+**ChatGPT** (web): open [ChatGPT Plugins](https://chatgpt.com/plugins), select + → Add custom MCP server, enter the name Edgepedia and the Server URL `https://www.edgepedia.org/mcp`, set Authentication to No authentication, then select Create as a plugin and install it. In a chat, type `@Edgepedia`.
 
 **Cursor** (`~/.cursor/mcp.json`)
 ```json
 { "mcpServers": { "edgepedia": { "url": "https://www.edgepedia.org/mcp" } } }
 ```
 
-**VS Code** (`.vscode/mcp.json`)
+**VS Code** (GitHub Copilot: `~/.copilot/mcp-config.json`, or `.mcp.json` at the workspace root)
 ```json
-{ "servers": { "edgepedia": { "type": "http", "url": "https://www.edgepedia.org/mcp" } } }
+{ "mcpServers": { "edgepedia": { "type": "http", "url": "https://www.edgepedia.org/mcp", "tools": ["*"] } } }
 ```
 
 **Google Antigravity** (App, CLI, or IDE extensions)
@@ -69,7 +69,7 @@ from google.adk.agents import LlmAgent
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 
 agent = LlmAgent(
-    model="gemini-3.7-flash",
+    model="gemini-flash-latest",
     name="edgepedia_assistant",
     tools=[
         McpToolset(
@@ -87,7 +87,7 @@ agent = LlmAgent(
 
 | Tool | Input | Returns |
 |---|---|---|
-| `search` | `query`: a subject's name (English or native script), not a question; `lang` (optional) | Matching articles: id, title, link, and the published summary, falling back to the article opening when no summary is available. Native-script titles (including all 519,064 Simplified Chinese and 519,064 Arabic articles, with Arabic definite-article `الـ` handling), alternate names, and misspellings work ("Zhu Yuanzhang" finds the Hongwu Emperor). Pass `lang` to return localized titles, summaries, links, and topic names. Words that name a topic ("science fiction writers") also return that topic. |
+| `search` | `query`: a subject's name (English or native script), not a question; `lang` (optional) | Matching articles: id, title, link, and the published summary, falling back to the article opening when no summary is available. Native-script titles (including all 521,111 Simplified Chinese, Arabic, and Hindi articles, with Arabic definite-article `الـ` handling), alternate names, and misspellings work ("Zhu Yuanzhang" finds the Hongwu Emperor). Pass `lang` to return localized titles, summaries, links, and topic names. Words that name a topic ("science fiction writers") also return that topic. |
 | `fetch` | `id` (or `ids`, up to 10): an article's or topic's id; `lang`, `section`, `max_tokens`, `query`, `citations` (all optional) | One article (or up to 10 articles) as Markdown, with its link, date, topic, license, and credit line. Pass `lang` for a stored translation in any of 31 languages (falls back to English if not yet translated). `section`, `max_tokens` (script-aware token budgeting), `query` (BM25 passage matching, including unspaced scripts such as Chinese, Japanese, Korean, and Thai), multi-id batching (`ids`), and `citations: false` work across all 31 languages. A topic's id lists its articles (localized when `lang` is set). |
 | `related` | `id`: an article's id; `lang` (optional) | Articles related to it: its topic-mates, a few from each neighboring topic, and its geography neighbors, with localized titles, links, and topic names when `lang` is set. |
 | `connect` | `from`, `to`: two article ids; `lang` (optional) | The shortest chain of in-text links from one article to the other (at most 6 hops), with the sentence that makes each hop and localized titles and links when `lang` is set. |
@@ -137,6 +137,7 @@ This repository's own files (documentation, configuration, and examples) are und
 - Edgepedia Books: [English](https://www.edgepedia.org/books) · [Arabic](https://www.edgepedia.org/ar/books) · [Simplified Chinese](https://www.edgepedia.org/zh/books) · [Hindi](https://www.edgepedia.org/hi/books)
 - Edgepedia Visual Retellings: [English](https://www.edgepedia.org/retellings) · [Arabic](https://www.edgepedia.org/ar/retellings) · [Simplified Chinese](https://www.edgepedia.org/zh/retellings) · [Hindi](https://www.edgepedia.org/hi/retellings)
 - What's new: [www.edgepedia.org/edgepedia/updates](https://www.edgepedia.org/edgepedia/updates)
+- About Edgepedia: [www.edgepedia.org/edgepedia/about](https://www.edgepedia.org/edgepedia/about)
 - Edgepedia offline, in EdgeChat: [www.edgechat.ai/download](https://www.edgechat.ai/download)
 - Something broken? [Report it](https://www.edgechat.ai/bugreport), or open an issue here.
 - Privacy: [www.edgepedia.org/edgepedia/privacy](https://www.edgepedia.org/edgepedia/privacy)

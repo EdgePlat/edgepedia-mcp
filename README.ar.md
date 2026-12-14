@@ -8,7 +8,7 @@
 
 **عنوان الخادم:** `https://www.edgepedia.org/mcp` (Streamable HTTP). مجاني بالكامل، دون مفتاح API، ودون تسجيل حساب، للقراءة فقط.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23121636.svg)](https://doi.org/10.5281/zenodo.23121636)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23121635.svg)](https://doi.org/10.5281/zenodo.23121635)
 
 مدرج في [سجل MCP الرسمي](https://registry.modelcontextprotocol.io/v0/servers?search=ai.edgechat/edgepedia) باسم `ai.edgechat/edgepedia` وفي [معرض إضافات Gemini CLI](https://geminicli.com/extensions).
 
@@ -34,31 +34,63 @@
 - **إيدجبيديا 2.1.1 (4 ديسمبر 2026):** توسّعت التغطية العربية لتشمل جميع المقالات الـ 519,064 عبر جميع المواضيع السبعة، مع شجرة مواضيع وجغرافيا مترجمة بالكامل وملخصات عربية وأكثر من 2.8 مليون رابط داخلي بين المقالات العربية.
 - مرّر المعامل `lang: "ar"` في أي من أدوات MCP الخمس (`search` و`fetch` و`related` و`connect` و`resolve`) أو `?lang=ar` في نقاط نهاية `/api/v1/*` للحصول على عناوين وملخصات وروابط ومواضيع ونصوص عربية؛ يدعم البحث جميع العناوين العربية الـ 521,111 (مع أو دون أل التعريف «الـ»)، كما تعمل جميع خيارات الاسترجاع المتقدم في `fetch` (`ids` حتى 10 مقالات، `section`، `max_tokens`، `query` للفقرات المطابقة، و`citations: false`) باللغة العربية وبجميع اللغات الـ 31.
 
+المحتوى الإنجليزي هو إيدجبيديا 2.2.0 ويضم 521,111 مقالًا؛ ويُبلغ جذر API وتهيئة MCP عن `corpus_version` 2.2.0.
+
+راجع [جذر API](https://www.edgepedia.org/api/v1) لمعرفة بيانات `corpus_version` و`corpus_updated` و`release_notes` الحالية، وتتضمن تعليمات تهيئة MCP البيانات نفسها. إصدارات المحتوى مستقلة عن إصدارات حزمة MCP: إصدار المحتوى 1.9 لا يعني إصدار حزمة MCP 1.9.
+
 ## الاتصال بالخادم
+
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Edgepedia-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=edgepedia&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.edgepedia.org%2Fmcp%22%7D) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=edgepedia&config=eyJ1cmwiOiJodHRwczovL3d3dy5lZGdlcGVkaWEub3JnL21jcCJ9)
 
 **Claude Code**
 ```bash
 claude mcp add --transport http edgepedia https://www.edgepedia.org/mcp
 ```
 
+**Claude (الويب وتطبيق سطح المكتب):** افتح Customize ثم Connectors ثم + Add ثم Add custom connector، وأدخل `https://www.edgepedia.org/mcp` (في خطط Team وEnterprise يضيفه المالك من Organization settings ثم Connectors).
+
+**ChatGPT** (الويب): افتح [ChatGPT Plugins](https://chatgpt.com/plugins)، واختر + ثم Add custom MCP server، وأدخل الاسم Edgepedia، وأدخل في Server URL العنوان `https://www.edgepedia.org/mcp`، واختر في Authentication الخيار No authentication، ثم اختر Create as a plugin وثبّته. في المحادثة اكتب `@Edgepedia`.
+
 **Cursor** (`~/.cursor/mcp.json`)
 ```json
 { "mcpServers": { "edgepedia": { "url": "https://www.edgepedia.org/mcp" } } }
 ```
 
-**VS Code** (`.vscode/mcp.json`)
+**VS Code** (GitHub Copilot: `~/.copilot/mcp-config.json`، أو `.mcp.json` في جذر مساحة العمل)
 ```json
-{ "servers": { "edgepedia": { "type": "http", "url": "https://www.edgepedia.org/mcp" } } }
+{ "mcpServers": { "edgepedia": { "type": "http", "url": "https://www.edgepedia.org/mcp", "tools": ["*"] } } }
 ```
 
-**Google Antigravity**
+**Google Antigravity** (التطبيق أو CLI أو إضافات IDE)
 ```bash
 agy plugin install https://github.com/EdgePlat/edgepedia-mcp
 ```
+أو أضف ما يلي إلى `~/.gemini/config/mcp_config.json` (أو `<workspace>/.agents/mcp_config.json`):
+```json
+{ "mcpServers": { "edgepedia": { "url": "https://www.edgepedia.org/mcp" } } }
+```
 
-**Gemini CLI**
+**Gemini CLI** (مدرج في [معرض إضافات Gemini CLI](https://geminicli.com/extensions))
 ```bash
 gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
+```
+
+**Google ADK** (Python، راجع [`examples/google_adk.py`](examples/google_adk.py))
+```python
+from google.adk.agents import LlmAgent
+from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
+
+agent = LlmAgent(
+    model="gemini-flash-latest",
+    name="edgepedia_assistant",
+    tools=[
+        McpToolset(
+            connection_params=StreamableHTTPConnectionParams(
+                url="https://www.edgepedia.org/mcp"
+            )
+        )
+    ],
+)
 ```
 
 **أي عميل MCP آخر:** أضف `https://www.edgepedia.org/mcp` كخادم Streamable HTTP.
@@ -67,21 +99,43 @@ gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
 
 | الأداة | المدخلات | الناتج |
 |---|---|---|
-| `search` | `query`: اسم الموضوع أو المصطلح (بالعربية أو الإنجليزية)؛ `lang` (اختياري، مثل `"ar"`) | قائمة المقالات المطابقة مع المعرّف والعنوان والرابط والملخص بالعربية عند تمرير `lang: "ar"`، مع فهرسة شاملة لجميع العناوين العربية الـ 521,111 ودعم «الـ» التعريف. |
-| `fetch` | `id` (أو `ids` حتى 10 معرّفات)؛ `lang` و`section` و`max_tokens` و`query` و`citations` (جميعها اختيارية) | المقال بصيغة Markdown مع المصادر والتاريخ والترخيص؛ تعمل جميع خيارات التقطيع (قسم واحد، ميزانية الرموز، الفقرات المطابقة، الجلب الدفعي، وتقليص الاستشهادات) وقوائم المواضيع باللغة العربية وبجميع اللغات الـ 31. |
+| `search` | `query`: اسم الموضوع أو المصطلح (بالعربية أو الإنجليزية أو بأي كتابة أصلية)، وليس سؤالًا؛ `lang` (اختياري، مثل `"ar"`) | قائمة المقالات المطابقة مع المعرّف والعنوان والرابط والملخص (أو مطلع المقال عند غياب الملخص) بالعربية عند تمرير `lang: "ar"`، مع فهرسة شاملة لجميع العناوين العربية الـ 521,111 ودعم «الـ» التعريف؛ وتعمل الأسماء البديلة والأخطاء الإملائية (يجد "Zhu Yuanzhang" الإمبراطور هونغوو)، والكلمات التي تسمّي موضوعًا (مثل "كتّاب الخيال العلمي") تُرجع ذلك الموضوع أيضًا. |
+| `fetch` | `id` (أو `ids` حتى 10 معرّفات)؛ `lang` و`section` و`max_tokens` و`query` و`citations` (جميعها اختيارية) | المقال بصيغة Markdown مع المصادر والتاريخ والترخيص؛ تعمل جميع خيارات التقطيع (قسم واحد، ميزانية الرموز، الفقرات المطابقة، الجلب الدفعي، وتقليص الاستشهادات) وقوائم المواضيع باللغة العربية وبجميع اللغات الـ 31. وإذا لم تتوفر الترجمة بعد يُعاد النص الإنجليزي. |
 | `related` | `id`: معرّف المقال؛ `lang` (اختياري، مثل `"ar"`) | المقالات المرتبطة بالموضوع نفسه والمواضيع والجغرافيا المجاورة بعناوين وروابط ومواضيع عربية عند تمرير `lang: "ar"`. |
 | `connect` | `from` و`to`: معرّفا مقالين؛ `lang` (اختياري، مثل `"ar"`) | أقصر سلسلة من الروابط الداخلية بين المقالين (حتى 6 خطوات) مع عناوين وروابط عربية عند تمرير `lang: "ar"`. |
 | `resolve` | `name` و`context` (اختياري) و`lang` (اختياري، مثل `"ar"`) | تحديد المقال المقصود بالاسم (بالعربية أو الإنجليزية) عند وجود تعدد في المعاني مع درجة الثقة والبدائل المعرّبة. |
 
+جميع الأدوات الخمس موسومة بأنها للقراءة فقط. جرّب أن تسأل:
+
+- *متى ثار جبل فوجي آخر مرة؟ استخدم إيدجبيديا.*
+- *ما هي Mwindo Fossae على بلوتو؟ استخدم إيدجبيديا.*
+- *من هو تشو يوان تشانغ؟ استخدم إيدجبيديا.*
+- *كيف ترتبط ماري كوري بجبل فوجي؟ استخدم إيدجبيديا.*
+- *أعطني سطر الإسناد لمقال ماري كوري في إيدجبيديا.*
+
+## بطاقات المراجع
+
+استخدم [منشئ بطاقات المراجع](https://www.edgepedia.org/ar/developers#reference-cards) للعثور على مقال، واختر المظهر التلقائي أو الفاتح أو الداكن، وانسخ رمز التضمين. تعرض كل بطاقة العنوان والملخص المنشور كاملًا وإسناد إيدجبيديا ورابطًا إلى المقال الكامل. يضبط نص الحجم الاختياري ارتفاع إطار iframe؛ ومن دونه تبقى البطاقة مقروءة وقابلة للتمرير.
+
+يضمّن [مثال HTML](examples/reference-card.html) المستقل بطاقة [حجة كانتور القطرية](https://www.edgepedia.org/embed/ep9kcz7eym?theme=auto) باستخدام معرّف المقال القياسي `ep9kcz7eym`:
+
+```html
+<iframe data-edgepedia-card src="https://www.edgepedia.org/embed/ep9kcz7eym?theme=auto"
+  title="Edgepedia: Cantor&#39;s diagonal argument" loading="lazy" referrerpolicy="no-referrer"
+  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+  style="width:100%;height:360px;border:0"></iframe>
+<script async src="https://www.edgepedia.org/assets/edgepedia-embed.js" referrerpolicy="no-referrer"></script>
+```
+
 ## واجهة برمجة التطبيقات بدون MCP
 
-- **واجهة JSON API المفتوحة:** [www.edgepedia.org/ar/developers](https://www.edgepedia.org/ar/developers) ([مواصفة OpenAPI](https://www.edgepedia.org/openapi.json)).
+- **واجهة JSON API المفتوحة:** [www.edgepedia.org/ar/developers](https://www.edgepedia.org/ar/developers) ([مواصفة OpenAPI](https://www.edgepedia.org/openapi.json)). كما يتوفر كل مقال بصيغة Markdown على عنوانه الخاص، مثل [www.edgepedia.org/koala.md](https://www.edgepedia.org/koala.md).
 - **ملف مهارة الوكيل الذكي:** [`skills/edgepedia/SKILL.md`](skills/edgepedia/SKILL.md).
 - **أمثلة جاهزة (`curl` وPython وJavaScript وGoogle ADK):** في مجلد [`examples/`](examples).
 
 ## الحدود والترخيص
 
-- **حد الاستخدام:** 600 طلب في الدقيقة و100,000 طلب يوميًا لكل عنوان IP (مجانًا ودون مفتاح).
+- **حد الاستخدام:** 600 طلب في الدقيقة و100,000 طلب يوميًا لكل عنوان IP (مجانًا ودون مفتاح). يُرجى تخزين النتائج مؤقتًا.
 - **ترخيص المقالات:** [رخصة مجتمع Edgepedia 1.0](https://www.edgepedia.org/ar/edgepedia/license) — مجاني للاستخدام مع ذكر المصدر، بما في ذلك الاستخدام التجاري، وتدريب نماذج الذكاء الاصطناعي متاح للجميع. أما للاستخدامات الأخرى، فتحتاج المؤسسات التي تتجاوز إيراداتها 100 مليون دولار أمريكي أو التي يتجاوز عدد مستخدميها 100 مليون مستخدم نشط شهريًا إلى ترخيص منفصل. يجب عرض سطر `credit` الخاص بكل مقال مع رابطه في أي موضع يُعرض فيه نص المقال.
 - **ملفات هذا المستودع:** مرخّصة تحت [رخصة MIT](LICENSE).
 
@@ -90,5 +144,7 @@ gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
 - اقرأ إيدجبيديا بالعربية: [www.edgepedia.org/ar/](https://www.edgepedia.org/ar/)
 - عن إيدجبيديا: [www.edgepedia.org/ar/edgepedia/about](https://www.edgepedia.org/ar/edgepedia/about)
 - سجل التحديثات: [www.edgepedia.org/ar/edgepedia/updates](https://www.edgepedia.org/ar/edgepedia/updates)
+- إيدجبيديا دون اتصال بالإنترنت عبر EdgeChat: [www.edgechat.ai/download](https://www.edgechat.ai/download)
+- هل وجدت خللًا؟ [أبلغ عنه](https://www.edgechat.ai/bugreport)، أو افتح issue في هذا المستودع.
 - سياسة الخصوصية: [www.edgepedia.org/ar/edgepedia/privacy](https://www.edgepedia.org/ar/edgepedia/privacy)
 - النسخة الإنجليزية: [README.md](README.md) · النسخة الصينية المبسّطة: [README.zh-CN.md](README.zh-CN.md) · النسخة الهندية: [README.hi.md](README.hi.md)

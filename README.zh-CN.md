@@ -8,7 +8,7 @@
 
 **服务器地址：** `https://www.edgepedia.org/mcp`（Streamable HTTP）。无需 API Key、无需注册、只读访问、免费使用。
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23121636.svg)](https://doi.org/10.5281/zenodo.23121636)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23121635.svg)](https://doi.org/10.5281/zenodo.23121635)
 
 已收录于 [官方 MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.edgechat/edgepedia)（标识 `ai.edgechat/edgepedia`）与 [Gemini CLI 扩展商店](https://geminicli.com/extensions)。
 
@@ -34,31 +34,63 @@
 - **Edgepedia 2.1.0 & 2.1.1（2026 年 11 月 28 日 / 12 月 4 日）：** 完整上线全部 519,064 篇简体中文与阿拉伯语百科条目，覆盖全部七大分类与地理主题树，各自内置超过 280 万条站内链接。
 - 调用任意 MCP 工具（`search`、`fetch`、`related`、`connect`、`resolve`）时均可传入 `lang: "zh"`（或向 `/api/v1/*` 接口传入 `?lang=zh`）以返回简体中文标题、摘要、分类、链接与正文；索引完整收录全部 521,111 篇简体中文、阿拉伯语与印地语条目标题，`fetch` 的全部高级检索选项（批量拉取最多 10 篇 `ids`、按章节 `section`、按脚本感知 Token 预算 `max_tokens`、含中文无空格分词的段落检索 `query` 以及 `citations: false`）均完整支持简体中文及全部 31 种语言。
 
+英文语料为 Edgepedia 2.2.0，共 521,111 篇条目；API 根地址与 MCP 初始化信息均报告 `corpus_version` 2.2.0。
+
+可在 [API 根地址](https://www.edgepedia.org/api/v1) 查看当前的 `corpus_version`、`corpus_updated` 与 `release_notes` 元数据，MCP 初始化说明中也包含相同元数据。语料版本与 MCP 软件包版本相互独立：语料 1.9 并不代表 MCP 软件包版本 1.9。
+
 ## 接入方式
+
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Edgepedia-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=edgepedia&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fwww.edgepedia.org%2Fmcp%22%7D) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=edgepedia&config=eyJ1cmwiOiJodHRwczovL3d3dy5lZGdlcGVkaWEub3JnL21jcCJ9)
 
 **Claude Code**
 ```bash
 claude mcp add --transport http edgepedia https://www.edgepedia.org/mcp
 ```
 
+**Claude（网页版与桌面版）：** Customize → Connectors → + Add → Add custom connector → `https://www.edgepedia.org/mcp`（Team 与 Enterprise 方案由所有者在 Organization settings → Connectors 中添加）
+
+**ChatGPT**（网页版）：打开 [ChatGPT Plugins](https://chatgpt.com/plugins)，点击 + → Add custom MCP server，名称填写 Edgepedia，Server URL 填写 `https://www.edgepedia.org/mcp`，Authentication 选择 No authentication，然后选择 Create as a plugin 并安装。在对话中输入 `@Edgepedia` 即可调用。
+
 **Cursor**（`~/.cursor/mcp.json`）
 ```json
 { "mcpServers": { "edgepedia": { "url": "https://www.edgepedia.org/mcp" } } }
 ```
 
-**VS Code**（`.vscode/mcp.json`）
+**VS Code**（GitHub Copilot：`~/.copilot/mcp-config.json`，或工作区根目录下的 `.mcp.json`）
 ```json
-{ "servers": { "edgepedia": { "type": "http", "url": "https://www.edgepedia.org/mcp" } } }
+{ "mcpServers": { "edgepedia": { "type": "http", "url": "https://www.edgepedia.org/mcp", "tools": ["*"] } } }
 ```
 
-**Google Antigravity**
+**Google Antigravity**（应用、CLI 或 IDE 扩展）
 ```bash
 agy plugin install https://github.com/EdgePlat/edgepedia-mcp
 ```
+或在 `~/.gemini/config/mcp_config.json`（或 `<workspace>/.agents/mcp_config.json`）中添加：
+```json
+{ "mcpServers": { "edgepedia": { "url": "https://www.edgepedia.org/mcp" } } }
+```
 
-**Gemini CLI**
+**Gemini CLI**（已收录于 [Gemini CLI 扩展商店](https://geminicli.com/extensions)）
 ```bash
 gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
+```
+
+**Google ADK**（Python，见 [`examples/google_adk.py`](examples/google_adk.py)）
+```python
+from google.adk.agents import LlmAgent
+from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
+
+agent = LlmAgent(
+    model="gemini-flash-latest",
+    name="edgepedia_assistant",
+    tools=[
+        McpToolset(
+            connection_params=StreamableHTTPConnectionParams(
+                url="https://www.edgepedia.org/mcp"
+            )
+        )
+    ],
+)
 ```
 
 **其他 MCP 客户端：** 将 `https://www.edgepedia.org/mcp` 添加为 Streamable HTTP 服务器即可。
@@ -67,21 +99,43 @@ gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
 
 | 工具 | 输入参数 | 返回内容 |
 |---|---|---|
-| `search` | `query`：条目名称或主题关键词（支持简体中文、阿拉伯语与英文）；`lang`（可选，如 `"zh"`） | 匹配的条目列表（含 ID、标题、链接和摘要）；完整索引全部 521,111 篇简体中文标题，传入 `lang: "zh"` 返回本地化标题、摘要、链接与分类名。 |
-| `fetch` | `id`（或 `ids` 最多 10 篇）；`lang`、`section`、`max_tokens`、`query`、`citations`（均可选） | 完整或按需切片的 Markdown 正文、链接、日期、分类、许可协议和署名行；支持全部 31 种语言的章节提取、中文段落检索、脚本感知 Token 预算、批量拉取与本地化主题列表。 |
+| `search` | `query`：条目名称（简体中文、阿拉伯语、印地语、英文或其他原文书写均可），不要输入问句；`lang`（可选，如 `"zh"`） | 匹配的条目列表（含 ID、标题、链接和摘要，无摘要时回退为条目开头）；完整索引全部 521,111 篇简体中文标题，别名与错别字同样有效（如“Zhu Yuanzhang”可找到洪武帝），表示主题的词语（如“科幻作家”）还会返回该主题；传入 `lang: "zh"` 返回本地化标题、摘要、链接与分类名。 |
+| `fetch` | `id`（或 `ids` 最多 10 篇）；`lang`、`section`、`max_tokens`、`query`、`citations`（均可选） | 完整或按需切片的 Markdown 正文、链接、日期、分类、许可协议和署名行；支持全部 31 种语言的章节提取、中文段落检索、脚本感知 Token 预算、批量拉取与本地化主题列表。尚未翻译的条目回退为英文。 |
 | `related` | `id`：条目 ID；`lang`（可选，如 `"zh"`） | 同主题条目、相邻分类条目和地理相关条目；传入 `lang: "zh"` 返回简体中文标题、链接与主题名。 |
 | `connect` | `from`、`to`：两个条目 ID；`lang`（可选，如 `"zh"`） | 两个条目之间最短的站内链接路径（最多 6 跳）及对应原文句子；传入 `lang: "zh"` 返回简体中文标题与链接。 |
 | `resolve` | `name`、`context`（可选）、`lang`（可选，如 `"zh"`） | 实体消歧（支持中文与多语言名称），返回最可能对应的条目、置信度与本地化候选项。 |
 
+五个工具均标注为只读。可以这样提问：
+
+- *富士山最近一次喷发是什么时候？请使用 Edgepedia。*
+- *冥王星上的 Mwindo Fossae 是什么？请使用 Edgepedia。*
+- *朱元璋是谁？请使用 Edgepedia。*
+- *玛丽·居里与富士山之间有什么联系？请使用 Edgepedia。*
+- *给我 Edgepedia 玛丽·居里条目的署名行。*
+
+## 参考卡片
+
+使用[参考卡片生成器](https://www.edgepedia.org/zh/developers#reference-cards)查找条目，选择自动、浅色或深色外观，并复制嵌入代码。每张卡片显示标题、完整的已发布摘要、Edgepedia 署名以及指向完整条目的链接。可选的尺寸脚本会自动调整 iframe 高度；不使用该脚本时，卡片仍可阅读并可滚动。
+
+独立的 [HTML 示例](examples/reference-card.html)嵌入了[康托尔对角线论证](https://www.edgepedia.org/embed/ep9kcz7eym?theme=auto)，使用规范条目 ID `ep9kcz7eym`：
+
+```html
+<iframe data-edgepedia-card src="https://www.edgepedia.org/embed/ep9kcz7eym?theme=auto"
+  title="Edgepedia: Cantor&#39;s diagonal argument" loading="lazy" referrerpolicy="no-referrer"
+  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+  style="width:100%;height:360px;border:0"></iframe>
+<script async src="https://www.edgepedia.org/assets/edgepedia-embed.js" referrerpolicy="no-referrer"></script>
+```
+
 ## 不使用 MCP？
 
-- **公开 JSON REST API：** [www.edgepedia.org/zh/developers](https://www.edgepedia.org/zh/developers)（[OpenAPI 文档](https://www.edgepedia.org/openapi.json)）。
+- **公开 JSON REST API：** [www.edgepedia.org/zh/developers](https://www.edgepedia.org/zh/developers)（[OpenAPI 文档](https://www.edgepedia.org/openapi.json)）。每篇条目也有独立的 Markdown 地址，例如 [www.edgepedia.org/koala.md](https://www.edgepedia.org/koala.md)。
 - **Agent 技能说明：** [`skills/edgepedia/SKILL.md`](skills/edgepedia/SKILL.md)。
 - **代码示例（`curl`、Python、JavaScript、Google ADK）：** 见 [`examples/`](examples)。
 
 ## 访问限额与许可协议
 
-- **访问限额：** 每个 IP 每分钟 600 次、每日 100,000 次（API 与 MCP 共享，免费开放）。
+- **访问限额：** 每个 IP 每分钟 600 次、每日 100,000 次（API 与 MCP 共享，免费开放）。请缓存结果。
 - **百科内容许可：** [Edgepedia 社区许可协议 1.0](https://www.edgepedia.org/zh/edgepedia/license) — 注明来源即可免费使用，支持商业用途，且 AI 模型训练向所有人开放。对于其他用途，年收入超过 1 亿美元或月活跃用户数超过 1 亿的机构须另行取得商业许可。在任何展示条目正文的位置，均须同时展示该条目的 `credit` 署名行及其链接。
 - **本仓库文件：** 采用 [MIT 许可协议](LICENSE)。
 
@@ -90,5 +144,7 @@ gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
 - 阅读简体中文版 Edgepedia：[www.edgepedia.org/zh/](https://www.edgepedia.org/zh/)
 - 关于 Edgepedia：[www.edgepedia.org/zh/edgepedia/about](https://www.edgepedia.org/zh/edgepedia/about)
 - 更新日志：[www.edgepedia.org/zh/edgepedia/updates](https://www.edgepedia.org/zh/edgepedia/updates)
+- 离线使用 Edgepedia（EdgeChat 应用）：[www.edgechat.ai/download](https://www.edgechat.ai/download)
+- 发现问题？[提交报告](https://www.edgechat.ai/bugreport)，或在本仓库提交 issue。
 - 隐私政策：[www.edgepedia.org/zh/edgepedia/privacy](https://www.edgepedia.org/zh/edgepedia/privacy)
 - 英文版文档：[README.md](README.md) · 阿拉伯语版文档：[README.ar.md](README.ar.md) · 印地语版文档：[README.hi.md](README.hi.md)
