@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/logo.svg" width="96" alt="Edgepedia"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <strong>简体中文</strong></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <strong>简体中文</strong> · <a href="README.hi.md">हिन्दी</a></p>
 
 # Edgepedia MCP 服务器 — 免费开放的简体中文百科全书
 
-[Edgepedia 简体中文百科](https://www.edgepedia.org/zh/)官方 MCP（Model Context Protocol）服务器，由 [Biostate AI](https://www.biostate.ai/) 维护，收录超过 **519,000 篇带引用来源的简体中文百科条目**（以及完整的英文和阿拉伯语全库，总计 31 种语言超过 112 万篇译文），持续更新。可让各类 AI 助手直接检索并阅读完整百科条目与参考文献。
+[Edgepedia 简体中文百科](https://www.edgepedia.org/zh/)官方 MCP（Model Context Protocol）服务器，由 [Biostate AI](https://www.biostate.ai/) 维护，收录超过 **521,000 篇带引用来源的简体中文百科条目**（以及完整的英文、阿拉伯语和印地语全库，总计 31 种语言超过 160 万篇译文），持续更新。可让各类 AI 助手直接检索并阅读完整百科条目与参考文献。
 
 **服务器地址：** `https://www.edgepedia.org/mcp`（Streamable HTTP）。无需 API Key、无需注册、只读访问、免费使用。
 
@@ -15,7 +15,7 @@
 ## 浏览 Edgepedia 简体中文版
 
 - **简体中文首页：** [www.edgepedia.org/zh/](https://www.edgepedia.org/zh/)
-- **七大知识分类（519,064 篇简体中文条目，超过 280 万条站内互链）：**
+- **七大知识分类（521,111 篇简体中文条目，超过 280 万条站内互链）：**
   - [物质世界与数学](https://www.edgepedia.org/zh/edgepedia/topic/physical)
   - [生命与健康](https://www.edgepedia.org/zh/edgepedia/topic/life)
   - [地点与地理](https://www.edgepedia.org/zh/edgepedia/topic/places)
@@ -29,9 +29,10 @@
 
 ## 当前版本与中文覆盖
 
+- **Edgepedia 2.2.0（2026 年 12 月 13 日）：** 新增完整的印地语百科全书、2,047 篇应读者请求撰写的新文章，并更新了另外 1,968 篇文章；全部 521,111 篇条目均提供简体中文、阿拉伯语与印地语版本。
 - **Edgepedia 2.1.2（2026 年 12 月 7 日）：** 根据读者反馈修复了 19,982 篇条目。
 - **Edgepedia 2.1.0 & 2.1.1（2026 年 11 月 28 日 / 12 月 4 日）：** 完整上线全部 519,064 篇简体中文与阿拉伯语百科条目，覆盖全部七大分类与地理主题树，各自内置超过 280 万条站内链接。
-- 调用任意 MCP 工具（`search`、`fetch`、`related`、`connect`、`resolve`）时均可传入 `lang: "zh"`（或向 `/api/v1/*` 接口传入 `?lang=zh`）以返回简体中文标题、摘要、分类、链接与正文；索引完整收录全部 519,064 篇简体中文与阿拉伯语条目标题，`fetch` 的全部高级检索选项（批量拉取最多 10 篇 `ids`、按章节 `section`、按脚本感知 Token 预算 `max_tokens`、含中文无空格分词的段落检索 `query` 以及 `citations: false`）均完整支持简体中文及全部 31 种语言。
+- 调用任意 MCP 工具（`search`、`fetch`、`related`、`connect`、`resolve`）时均可传入 `lang: "zh"`（或向 `/api/v1/*` 接口传入 `?lang=zh`）以返回简体中文标题、摘要、分类、链接与正文；索引完整收录全部 521,111 篇简体中文、阿拉伯语与印地语条目标题，`fetch` 的全部高级检索选项（批量拉取最多 10 篇 `ids`、按章节 `section`、按脚本感知 Token 预算 `max_tokens`、含中文无空格分词的段落检索 `query` 以及 `citations: false`）均完整支持简体中文及全部 31 种语言。
 
 ## 接入方式
 
@@ -66,7 +67,7 @@ gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
 
 | 工具 | 输入参数 | 返回内容 |
 |---|---|---|
-| `search` | `query`：条目名称或主题关键词（支持简体中文、阿拉伯语与英文）；`lang`（可选，如 `"zh"`） | 匹配的条目列表（含 ID、标题、链接和摘要）；完整索引全部 519,064 篇简体中文标题，传入 `lang: "zh"` 返回本地化标题、摘要、链接与分类名。 |
+| `search` | `query`：条目名称或主题关键词（支持简体中文、阿拉伯语与英文）；`lang`（可选，如 `"zh"`） | 匹配的条目列表（含 ID、标题、链接和摘要）；完整索引全部 521,111 篇简体中文标题，传入 `lang: "zh"` 返回本地化标题、摘要、链接与分类名。 |
 | `fetch` | `id`（或 `ids` 最多 10 篇）；`lang`、`section`、`max_tokens`、`query`、`citations`（均可选） | 完整或按需切片的 Markdown 正文、链接、日期、分类、许可协议和署名行；支持全部 31 种语言的章节提取、中文段落检索、脚本感知 Token 预算、批量拉取与本地化主题列表。 |
 | `related` | `id`：条目 ID；`lang`（可选，如 `"zh"`） | 同主题条目、相邻分类条目和地理相关条目；传入 `lang: "zh"` 返回简体中文标题、链接与主题名。 |
 | `connect` | `from`、`to`：两个条目 ID；`lang`（可选，如 `"zh"`） | 两个条目之间最短的站内链接路径（最多 6 跳）及对应原文句子；传入 `lang: "zh"` 返回简体中文标题与链接。 |
@@ -90,4 +91,4 @@ gemini extensions install https://github.com/EdgePlat/edgepedia-mcp
 - 关于 Edgepedia：[www.edgepedia.org/zh/edgepedia/about](https://www.edgepedia.org/zh/edgepedia/about)
 - 更新日志：[www.edgepedia.org/zh/edgepedia/updates](https://www.edgepedia.org/zh/edgepedia/updates)
 - 隐私政策：[www.edgepedia.org/zh/edgepedia/privacy](https://www.edgepedia.org/zh/edgepedia/privacy)
-- 英文版文档：[README.md](README.md) · 阿拉伯语版文档：[README.ar.md](README.ar.md)
+- 英文版文档：[README.md](README.md) · 阿拉伯语版文档：[README.ar.md](README.ar.md) · 印地语版文档：[README.hi.md](README.hi.md)

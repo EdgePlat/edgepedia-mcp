@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/logo.svg" width="96" alt="Edgepedia"></p>
 
-<p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.hi.md">हिन्दी</a></p>
 
 # Edgepedia MCP server
 
-The official MCP server for [Edgepedia](https://www.edgepedia.org), a free encyclopedia by [Biostate AI](https://www.biostate.ai/): more than 519,000 articles with citations across 31 languages, and constantly growing. It lets an AI assistant search Edgepedia and read whole articles.
+The official MCP server for [Edgepedia](https://www.edgepedia.org), a free encyclopedia by [Biostate AI](https://www.biostate.ai/): more than 521,000 articles with citations across 31 languages, and constantly growing. It lets an AI assistant search Edgepedia and read whole articles.
 
 **Address:** `https://www.edgepedia.org/mcp` (Streamable HTTP). No key, no sign-up, read-only.
 
@@ -12,13 +12,15 @@ The official MCP server for [Edgepedia](https://www.edgepedia.org), a free encyc
 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.edgechat/edgepedia) as `ai.edgechat/edgepedia` and in the [Gemini CLI Extension Gallery](https://geminicli.com/extensions).
 
-## Edgepedia 2.1.2
+## Edgepedia 2.2.0
+
+[Edgepedia 2.2.0](https://www.edgepedia.org/edgepedia/updates#2.2.0) (December 13, 2026) adds the full encyclopedia in Hindi, 2,047 new articles requested by readers, and updates to 1,968 more. All 521,111 articles are now available in Simplified Chinese, Arabic, and Hindi, each with over 2.5 million in-text links, full topic and geography trees, and localized titles and summaries; over 1.6 million translations are stored across 31 languages. Pass `lang` on any MCP tool (`search`, `fetch`, `related`, `connect`, or `resolve`) or `?lang=` on `/api/v1/*` routes to retrieve localized titles, summaries, topics, and stored translations; search indexes all 521,111 Simplified Chinese, Arabic, and Hindi titles alongside English and alternate names.
 
 [Edgepedia 2.1.2](https://www.edgepedia.org/edgepedia/updates#2.1.2) (December 7, 2026) fixed 19,982 articles based on user-reported bugs.
 
 [Edgepedia 2.1.1](https://www.edgepedia.org/edgepedia/updates#2.1.1) (December 4, 2026) expanded Arabic coverage to all 519,064 articles across all 7 topics (alongside full Simplified Chinese coverage from [Edgepedia 2.1.0](https://www.edgepedia.org/edgepedia/updates#2.1.0)), with over 2.8 million in-text links in each language, full Arabic topic and geography trees, localized Arabic previews, targeted quality and link fixes across 2,223 Simplified Chinese articles, and over 1.12 million stored translations across 31 languages (full corpora for additional languages are arriving over the coming weeks). Pass `lang` on any MCP tool (`search`, `fetch`, `related`, `connect`, or `resolve`) or `?lang=` on `/api/v1/*` routes to retrieve localized titles, summaries, topics, and stored translations; `fetch` options (`ids`, `section`, `max_tokens`, `query`, and `citations: false`) work across all 31 languages, and search indexes all 519,064 Simplified Chinese and 519,064 Arabic titles alongside English and alternate names.
 
-The English corpus is Edgepedia 2.1.2, holding 519,064 articles; the API root and the MCP initialization report `corpus_version` 2.1.2.
+The English corpus is Edgepedia 2.2.0, holding 521,111 articles; the API root and the MCP initialization report `corpus_version` 2.2.0.
 
 Earlier releases: [Edgepedia updates](https://www.edgepedia.org/edgepedia/updates).
 
@@ -131,9 +133,9 @@ This repository's own files (documentation, configuration, and examples) are und
 
 ## Links
 
-- Read Edgepedia: [English](https://www.edgepedia.org/) · [Arabic (العربية)](https://www.edgepedia.org/ar/) · [Simplified Chinese (简体中文)](https://www.edgepedia.org/zh/)
-- Edgepedia Books: [English](https://www.edgepedia.org/books) · [Arabic](https://www.edgepedia.org/ar/books) · [Simplified Chinese](https://www.edgepedia.org/zh/books)
-- Edgepedia Visual Retellings: [English](https://www.edgepedia.org/retellings) · [Arabic](https://www.edgepedia.org/ar/retellings) · [Simplified Chinese](https://www.edgepedia.org/zh/retellings)
+- Read Edgepedia: [English](https://www.edgepedia.org/) · [Arabic (العربية)](https://www.edgepedia.org/ar/) · [Simplified Chinese (简体中文)](https://www.edgepedia.org/zh/) · [Hindi (हिन्दी)](https://www.edgepedia.org/hi/)
+- Edgepedia Books: [English](https://www.edgepedia.org/books) · [Arabic](https://www.edgepedia.org/ar/books) · [Simplified Chinese](https://www.edgepedia.org/zh/books) · [Hindi](https://www.edgepedia.org/hi/books)
+- Edgepedia Visual Retellings: [English](https://www.edgepedia.org/retellings) · [Arabic](https://www.edgepedia.org/ar/retellings) · [Simplified Chinese](https://www.edgepedia.org/zh/retellings) · [Hindi](https://www.edgepedia.org/hi/retellings)
 - What's new: [www.edgepedia.org/edgepedia/updates](https://www.edgepedia.org/edgepedia/updates)
 - Edgepedia offline, in EdgeChat: [www.edgechat.ai/download](https://www.edgechat.ai/download)
 - Something broken? [Report it](https://www.edgechat.ai/bugreport), or open an issue here.

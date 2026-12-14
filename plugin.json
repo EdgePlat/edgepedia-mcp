@@ -3,7 +3,7 @@
   "name": "edgepedia",
   "displayName": "Edgepedia",
   "version": "1.2.4",
-  "description": "Search and read Edgepedia, a free encyclopedia by Biostate AI with citations across 519,000+ articles in 31 languages. No API key.",
+  "description": "Search and read Edgepedia, a free encyclopedia by Biostate AI with citations across 521,000+ articles in 31 languages. No API key.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Look up Mount Fuji on Edgepedia and cite its last eruption",

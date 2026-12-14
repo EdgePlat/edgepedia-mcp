@@ -1,5 +1,8 @@
 # Changelog
 
+## Edgepedia 2.2.0 docs sync — 2026-12-13
+- Updated `README.md`, `README.ar.md`, `README.zh-CN.md`, and `skills/edgepedia/SKILL.md` for Edgepedia 2.2.0 (the full encyclopedia in Hindi, 2,047 new articles requested by readers, and updates to 1,968 more: all 521,111 articles in Simplified Chinese, Arabic, and Hindi, and over 1.6 million stored translations across 31 languages), added `README.hi.md`, and updated the descriptions in `plugin.json` and `gemini-extension.json`. MCP server version (`1.2.4`) and `ai.edgechat/tools-sha256` are unchanged.
+
 ## 1.2.4 (2026-12-12)
 - Bumped `ai.edgechat/edgepedia` to `1.2.4` across `server.json`, `plugin.json`, and `gemini-extension.json`, and republished to the Official MCP Registry with `ai.edgechat/tools-sha256: 430cc00e278b0bc111efd5410363769d2509ef5ae3378a8f7296ef4d33fc344f` for the multilingual MCP, API, and search parity update below.
 
