@@ -133,15 +133,22 @@ agent = LlmAgent(
 - **AI एजेंट के लिए स्किल फ़ाइल:** [`skills/edgepedia/SKILL.md`](skills/edgepedia/SKILL.md)।
 - **तैयार उदाहरण (`curl`, Python, JavaScript, Google ADK):** [`examples/`](examples) फ़ोल्डर में।
 
+## ओपन कॉर्पस और लोकल-LLM हार्नेस
+
+- **डाउनलोड करने योग्य अंग्रेज़ी कॉर्पस (Edgepedia 2.2.0, चार आकार — 50,000, 100,000, 200,000, या सभी 521,111 लेख, gzipped JSONL और Parquet फ़ॉर्मैट में):** [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- **लोकल-LLM हार्नेस:** [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness) — केवल Python 3.9+ मानक लाइब्रेरी पर आधारित हार्नेस, जो लोकल और होस्टेड मॉडल (llama.cpp, Ollama, LM Studio, vLLM, MLX और OpenRouter) को ऑनलाइन या ऑफ़लाइन Edgepedia से जोड़ता है।
+
 ## सीमाएँ और लाइसेंस
 
 - **उपयोग सीमा:** हर IP पते के लिए प्रति मिनट 600 अनुरोध और प्रति दिन 100,000 अनुरोध (निःशुल्क, बिना कुंजी)। कृपया नतीजे कैश करें।
-- **लेखों का लाइसेंस:** [Edgepedia कम्युनिटी लाइसेंस 1.0](https://www.edgepedia.org/hi/edgepedia/license) — स्रोत का उल्लेख करके निःशुल्क उपयोग, व्यावसायिक उपयोग सहित, और AI मॉडलों का प्रशिक्षण सबके लिए खुला है। अन्य उपयोगों के लिए, 100 मिलियन अमेरिकी डॉलर से अधिक राजस्व या 100 मिलियन से अधिक मासिक सक्रिय उपयोगकर्ताओं वाले संगठनों को अलग लाइसेंस लेना होगा। जहाँ भी किसी लेख का पाठ दिखाया जाए, वहाँ उस लेख की `credit` पंक्ति उसके लिंक के साथ दिखानी होगी।
+- **लेखों का लाइसेंस:** [Edgepedia कम्युनिटी लाइसेंस 1.1](https://www.edgepedia.org/hi/edgepedia/license) — स्रोत का उल्लेख करके निःशुल्क उपयोग, व्यावसायिक उपयोग सहित, और AI मॉडलों का प्रशिक्षण सबके लिए खुला है। अन्य उपयोगों के लिए, 100 मिलियन अमेरिकी डॉलर से अधिक राजस्व या 100 मिलियन से अधिक मासिक सक्रिय उपयोगकर्ताओं वाले संगठनों को अलग लाइसेंस लेना होगा। जहाँ भी किसी लेख का पाठ दिखाया जाए, वहाँ उस लेख की `credit` पंक्ति उसके लिंक के साथ दिखानी होगी।
 - **इस रिपॉज़िटरी की फ़ाइलें:** [MIT लाइसेंस](LICENSE) के अंतर्गत।
 
 ## और लिंक
 
 - हिंदी में Edgepedia पढ़ें: [www.edgepedia.org/hi/](https://www.edgepedia.org/hi/)
+- अंग्रेज़ी ओपन कॉर्पस डाउनलोड करें: [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- लोकल-LLM हार्नेस: [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
 - Edgepedia के बारे में: [www.edgepedia.org/hi/edgepedia/about](https://www.edgepedia.org/hi/edgepedia/about)
 - अपडेट: [www.edgepedia.org/hi/edgepedia/updates](https://www.edgepedia.org/hi/edgepedia/updates)
 - ऑफ़लाइन Edgepedia, EdgeChat में: [www.edgechat.ai/download](https://www.edgechat.ai/download)

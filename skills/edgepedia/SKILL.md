@@ -38,6 +38,11 @@ curl -s "https://www.edgepedia.org/api/v1/articles/black-hole?lang=ar&max_tokens
 
 Each result has a `slug`, a `title`, its link, and an `excerpt`, which often answers a simple fact on its own. Secondary routes (`/api/v1/topics/{id}`, `/api/v1/geo/{id}`, `/api/v1/related/{slug}`, `/api/v1/leads`, `/api/v1/random`, `/api/v1/cite/{slug}`, `/api/v1/resolve`, `/api/v1/suggest`, `/api/v1/list`, `/api/v1/path`, `/api/v1/compare`, and `/api/v1/trees/*`) also accept `?lang=`. By ID: `/api/v1/articles?id={id}`.
 
+## Offline corpus and local-LLM harness
+
+- **Downloadable English corpus (four sizes, 50,000 to 521,111 articles, gzipped JSONL and Parquet):** https://huggingface.co/datasets/EdgePlat/edgepedia (mirror: https://www.edgepedia.org/downloads)
+- **Local-LLM harness (Python 3.9+, standard library only; llama.cpp, Ollama, LM Studio, vLLM, MLX, and OpenRouter, online or offline):** https://github.com/EdgePlat/edgepedia-harness
+
 ## Rules
 
 - Link each article you use, and show its `credit` line with any text you quote.

@@ -121,19 +121,26 @@ The standalone [HTML example](examples/reference-card.html) embeds [Cantor's dia
 - **Agent Skill:** [`skills/edgepedia/SKILL.md`](skills/edgepedia/SKILL.md) teaches an agent to use that API.
 - **Examples** in [`examples/`](examples): `curl`, Python, JavaScript, and Google ADK (`McpToolset`).
 
+## Open corpus and local-LLM harness
+
+- **Downloadable English corpus (Edgepedia 2.2.0, four sizes — 50,000, 100,000, 200,000, or all 521,111 articles, as gzipped JSONL and Parquet):** [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- **Local-LLM harness:** [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness) — a Python 3.9+ standard-library-only harness that lets local and hosted chat models (llama.cpp, Ollama, LM Studio, vLLM, MLX, and OpenRouter) look facts up in Edgepedia online or offline over a downloaded corpus size.
+
 ## Limits
 
 600 calls a minute and 100,000 a day per IP address, for the API and the MCP server alike. Please cache.
 
 ## License
 
-Articles are under the [Edgepedia Community License 1.0](https://www.edgepedia.org/edgepedia/license): free with credit, commercial use included, and AI training is open to everyone. For other uses, organizations over USD 100 million in revenue or 100 million monthly users license separately. Show each article's `credit` line, with its link, wherever you show its text.
+Articles are under the [Edgepedia Community License 1.1](https://www.edgepedia.org/edgepedia/license): free with credit, commercial use included, and AI training is open to everyone. For other uses, organizations over USD 100 million in revenue or 100 million monthly users license separately. Show each article's `credit` line, with its link, wherever you show its text.
 
 This repository's own files (documentation, configuration, and examples) are under the [MIT License](LICENSE).
 
 ## Links
 
 - Read Edgepedia: [English](https://www.edgepedia.org/) · [Arabic (العربية)](https://www.edgepedia.org/ar/) · [Simplified Chinese (简体中文)](https://www.edgepedia.org/zh/) · [Hindi (हिन्दी)](https://www.edgepedia.org/hi/)
+- Download the English corpus: [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- Local-LLM harness: [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
 - Edgepedia Books: [English](https://www.edgepedia.org/books) · [Arabic](https://www.edgepedia.org/ar/books) · [Simplified Chinese](https://www.edgepedia.org/zh/books) · [Hindi](https://www.edgepedia.org/hi/books)
 - Edgepedia Visual Retellings: [English](https://www.edgepedia.org/retellings) · [Arabic](https://www.edgepedia.org/ar/retellings) · [Simplified Chinese](https://www.edgepedia.org/zh/retellings) · [Hindi](https://www.edgepedia.org/hi/retellings)
 - What's new: [www.edgepedia.org/edgepedia/updates](https://www.edgepedia.org/edgepedia/updates)

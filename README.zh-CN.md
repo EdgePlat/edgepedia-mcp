@@ -133,15 +133,22 @@ agent = LlmAgent(
 - **Agent 技能说明：** [`skills/edgepedia/SKILL.md`](skills/edgepedia/SKILL.md)。
 - **代码示例（`curl`、Python、JavaScript、Google ADK）：** 见 [`examples/`](examples)。
 
+## 开放语料库与本地大模型工具（Harness）
+
+- **可下载英文语料库（Edgepedia 2.2.0，四种规模：50,000、100,000、200,000 或全部 521,111 篇，提供 gzip 压缩 JSONL 和 Parquet 格式）：** [Hugging Face（`EdgePlat/edgepedia`）](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- **本地大模型查询工具：** [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness) — 仅依赖 Python 3.9+ 标准库，支持 llama.cpp、Ollama、LM Studio、vLLM、MLX 和 OpenRouter，可在线调用 API 或基于已下载语料库完全离线查询。
+
 ## 访问限额与许可协议
 
 - **访问限额：** 每个 IP 每分钟 600 次、每日 100,000 次（API 与 MCP 共享，免费开放）。请缓存结果。
-- **百科内容许可：** [Edgepedia 社区许可协议 1.0](https://www.edgepedia.org/zh/edgepedia/license) — 注明来源即可免费使用，支持商业用途，且 AI 模型训练向所有人开放。对于其他用途，年收入超过 1 亿美元或月活跃用户数超过 1 亿的机构须另行取得商业许可。在任何展示条目正文的位置，均须同时展示该条目的 `credit` 署名行及其链接。
+- **百科内容许可：** [Edgepedia 社区许可协议 1.1](https://www.edgepedia.org/zh/edgepedia/license) — 注明来源即可免费使用，支持商业用途，且 AI 模型训练向所有人开放。对于其他用途，年收入超过 1 亿美元或月活跃用户数超过 1 亿的机构须另行取得商业许可。在任何展示条目正文的位置，均须同时展示该条目的 `credit` 署名行及其链接。
 - **本仓库文件：** 采用 [MIT 许可协议](LICENSE)。
 
 ## 相关链接
 
 - 阅读简体中文版 Edgepedia：[www.edgepedia.org/zh/](https://www.edgepedia.org/zh/)
+- 下载英文开放语料库：[Hugging Face（`EdgePlat/edgepedia`）](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- 本地大模型查询工具：[github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
 - 关于 Edgepedia：[www.edgepedia.org/zh/edgepedia/about](https://www.edgepedia.org/zh/edgepedia/about)
 - 更新日志：[www.edgepedia.org/zh/edgepedia/updates](https://www.edgepedia.org/zh/edgepedia/updates)
 - 离线使用 Edgepedia（EdgeChat 应用）：[www.edgechat.ai/download](https://www.edgechat.ai/download)

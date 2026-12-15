@@ -133,15 +133,22 @@ agent = LlmAgent(
 - **ملف مهارة الوكيل الذكي:** [`skills/edgepedia/SKILL.md`](skills/edgepedia/SKILL.md).
 - **أمثلة جاهزة (`curl` وPython وJavaScript وGoogle ADK):** في مجلد [`examples/`](examples).
 
+## مجموعة البيانات المفتوحة وأداة النماذج المحلية (Harness)
+
+- **تنزيل مجموعة البيانات الإنجليزية (Edgepedia 2.2.0 بأربعة أحجام: 50,000 أو 100,000 أو 200,000 أو جميع المقالات الـ 521,111 بصيغتي JSONL مضغوط وParquet):** [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- **أداة تشغيل النماذج المحلية:** [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness) — أداة بلغة Python 3.9+ بالمكتبة القياسية فقط لربط النماذج المحلية والمستضافة (llama.cpp وOllama وLM Studio وvLLM وMLX وOpenRouter) بإيدجبيديا عبر الإنترنت أو دون اتصال بالإنترنت.
+
 ## الحدود والترخيص
 
 - **حد الاستخدام:** 600 طلب في الدقيقة و100,000 طلب يوميًا لكل عنوان IP (مجانًا ودون مفتاح). يُرجى تخزين النتائج مؤقتًا.
-- **ترخيص المقالات:** [رخصة مجتمع Edgepedia 1.0](https://www.edgepedia.org/ar/edgepedia/license) — مجاني للاستخدام مع ذكر المصدر، بما في ذلك الاستخدام التجاري، وتدريب نماذج الذكاء الاصطناعي متاح للجميع. أما للاستخدامات الأخرى، فتحتاج المؤسسات التي تتجاوز إيراداتها 100 مليون دولار أمريكي أو التي يتجاوز عدد مستخدميها 100 مليون مستخدم نشط شهريًا إلى ترخيص منفصل. يجب عرض سطر `credit` الخاص بكل مقال مع رابطه في أي موضع يُعرض فيه نص المقال.
+- **ترخيص المقالات:** [رخصة مجتمع Edgepedia 1.1](https://www.edgepedia.org/ar/edgepedia/license) — مجاني للاستخدام مع ذكر المصدر، بما في ذلك الاستخدام التجاري، وتدريب نماذج الذكاء الاصطناعي متاح للجميع. أما للاستخدامات الأخرى، فتحتاج المؤسسات التي تتجاوز إيراداتها 100 مليون دولار أمريكي أو التي يتجاوز عدد مستخدميها 100 مليون مستخدم نشط شهريًا إلى ترخيص منفصل. يجب عرض سطر `credit` الخاص بكل مقال مع رابطه في أي موضع يُعرض فيه نص المقال.
 - **ملفات هذا المستودع:** مرخّصة تحت [رخصة MIT](LICENSE).
 
 ## روابط إضافية
 
 - اقرأ إيدجبيديا بالعربية: [www.edgepedia.org/ar/](https://www.edgepedia.org/ar/)
+- تنزيل مجموعة البيانات الإنجليزية: [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
+- أداة النماذج المحلية: [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
 - عن إيدجبيديا: [www.edgepedia.org/ar/edgepedia/about](https://www.edgepedia.org/ar/edgepedia/about)
 - سجل التحديثات: [www.edgepedia.org/ar/edgepedia/updates](https://www.edgepedia.org/ar/edgepedia/updates)
 - إيدجبيديا دون اتصال بالإنترنت عبر EdgeChat: [www.edgechat.ai/download](https://www.edgechat.ai/download)
