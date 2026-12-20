@@ -1,5 +1,8 @@
 # Changelog
 
+## Edgepedia 2.3.0 docs sync — 2026-12-20
+- Updated `README.md`, `README.ar.md`, `README.zh-CN.md`, `README.hi.md`, and `skills/edgepedia/SKILL.md` for Edgepedia 2.3.0 (the complete Spanish edition covering all 521,111 articles with over 3.2 million in-text links, full Spanish topic and geography trees, localized Spanish URLs, and localized previews: all 521,111 articles in Simplified Chinese, Arabic, Hindi, and Spanish, and over 2.0 million stored translations across 31 languages), and added `README.es.md`. MCP server version (`1.2.4`) and `ai.edgechat/tools-sha256` are unchanged.
+
 ## Documentation update — 2026-12-14
 - Documentation only. The DOI badge in all four READMEs now points at the all-versions (concept) DOI `10.5281/zenodo.23121635`. The Google ADK example in `README.md` and `examples/google_adk.py` uses the model id `gemini-flash-latest`. The `search` row in `README.md` counts all 521,111 Simplified Chinese, Arabic, and Hindi titles, and its Links section adds the About page. The Claude (web and desktop), ChatGPT, and VS Code (GitHub Copilot, `mcpServers`) connection steps follow the vendors' current pages. `README.ar.md`, `README.zh-CN.md`, and `README.hi.md` are brought level with `README.md`. MCP server version (`1.2.4`) and `ai.edgechat/tools-sha256` are unchanged.
 

@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.svg" width="96" alt="Edgepedia"></p>
 
-<p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.hi.md">हिन्दी</a></p>
+<p align="center"><strong>English</strong> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a></p>
 
 # Edgepedia MCP server
 
@@ -12,9 +12,11 @@ The official MCP server for [Edgepedia](https://www.edgepedia.org), a free encyc
 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.edgechat/edgepedia) as `ai.edgechat/edgepedia` and in the [Gemini CLI Extension Gallery](https://geminicli.com/extensions).
 
-## Edgepedia 2.2.0
+## Edgepedia 2.3.0
 
-[Edgepedia 2.2.0](https://www.edgepedia.org/edgepedia/updates#2.2.0) (December 13, 2026) adds the full encyclopedia in Hindi, 2,047 new articles requested by readers, and updates to 1,968 more. All 521,111 articles are now available in Simplified Chinese, Arabic, and Hindi, each with over 2.5 million in-text links, full topic and geography trees, and localized titles and summaries; over 1.6 million translations are stored across 31 languages. Pass `lang` on any MCP tool (`search`, `fetch`, `related`, `connect`, or `resolve`) or `?lang=` on `/api/v1/*` routes to retrieve localized titles, summaries, topics, and stored translations; search indexes all 521,111 Simplified Chinese, Arabic, and Hindi titles alongside English and alternate names.
+[Edgepedia 2.3.0](https://www.edgepedia.org/edgepedia/updates#2.3.0) (December 20, 2026) adds the complete Spanish edition covering all 521,111 articles with over 3.2 million in-text links, full Spanish topic and geography trees, localized Spanish URLs, and localized previews. All 521,111 articles are now available in Simplified Chinese, Arabic, Hindi, and Spanish, each with over 2.5 million in-text links, full topic and geography trees, localized URLs, and localized titles and summaries; over 2.0 million translations are stored across 31 languages. Pass `lang` on any MCP tool (`search`, `fetch`, `related`, `connect`, or `resolve`) or `?lang=` on `/api/v1/*` routes to retrieve localized titles, summaries, topics, and stored translations; search indexes all 521,111 Simplified Chinese, Arabic, Hindi, and Spanish titles alongside English and alternate names.
+
+[Edgepedia 2.2.0](https://www.edgepedia.org/edgepedia/updates#2.2.0) (December 13, 2026) adds the full encyclopedia in Hindi, 2,047 new articles requested by readers, and updates to 1,968 more.
 
 [Edgepedia 2.1.2](https://www.edgepedia.org/edgepedia/updates#2.1.2) (December 7, 2026) fixed 19,982 articles based on user-reported bugs.
 
@@ -87,7 +89,7 @@ agent = LlmAgent(
 
 | Tool | Input | Returns |
 |---|---|---|
-| `search` | `query`: a subject's name (English or native script), not a question; `lang` (optional) | Matching articles: id, title, link, and the published summary, falling back to the article opening when no summary is available. Native-script titles (including all 521,111 Simplified Chinese, Arabic, and Hindi articles, with Arabic definite-article `الـ` handling), alternate names, and misspellings work ("Zhu Yuanzhang" finds the Hongwu Emperor). Pass `lang` to return localized titles, summaries, links, and topic names. Words that name a topic ("science fiction writers") also return that topic. |
+| `search` | `query`: a subject's name (English or native script), not a question; `lang` (optional) | Matching articles: id, title, link, and the published summary, falling back to the article opening when no summary is available. Native-script titles (including all 521,111 Simplified Chinese, Arabic, Hindi, and Spanish articles, with Arabic definite-article `الـ` handling), alternate names, and misspellings work ("Zhu Yuanzhang" finds the Hongwu Emperor). Pass `lang` to return localized titles, summaries, links, and topic names. Words that name a topic ("science fiction writers") also return that topic. |
 | `fetch` | `id` (or `ids`, up to 10): an article's or topic's id; `lang`, `section`, `max_tokens`, `query`, `citations` (all optional) | One article (or up to 10 articles) as Markdown, with its link, date, topic, license, and credit line. Pass `lang` for a stored translation in any of 31 languages (falls back to English if not yet translated). `section`, `max_tokens` (script-aware token budgeting), `query` (BM25 passage matching, including unspaced scripts such as Chinese, Japanese, Korean, and Thai), multi-id batching (`ids`), and `citations: false` work across all 31 languages. A topic's id lists its articles (localized when `lang` is set). |
 | `related` | `id`: an article's id; `lang` (optional) | Articles related to it: its topic-mates, a few from each neighboring topic, and its geography neighbors, with localized titles, links, and topic names when `lang` is set. |
 | `connect` | `from`, `to`: two article ids; `lang` (optional) | The shortest chain of in-text links from one article to the other (at most 6 hops), with the sentence that makes each hop and localized titles and links when `lang` is set. |
@@ -138,11 +140,11 @@ This repository's own files (documentation, configuration, and examples) are und
 
 ## Links
 
-- Read Edgepedia: [English](https://www.edgepedia.org/) · [Arabic (العربية)](https://www.edgepedia.org/ar/) · [Simplified Chinese (简体中文)](https://www.edgepedia.org/zh/) · [Hindi (हिन्दी)](https://www.edgepedia.org/hi/)
+- Read Edgepedia: [English](https://www.edgepedia.org/) · [Arabic (العربية)](https://www.edgepedia.org/ar/) · [Simplified Chinese (简体中文)](https://www.edgepedia.org/zh/) · [Hindi (हिन्दी)](https://www.edgepedia.org/hi/) · [Spanish (Español)](https://www.edgepedia.org/es/)
 - Download the English corpus: [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
 - Local-LLM harness: [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
-- Edgepedia Books: [English](https://www.edgepedia.org/books) · [Arabic](https://www.edgepedia.org/ar/books) · [Simplified Chinese](https://www.edgepedia.org/zh/books) · [Hindi](https://www.edgepedia.org/hi/books)
-- Edgepedia Visual Retellings: [English](https://www.edgepedia.org/retellings) · [Arabic](https://www.edgepedia.org/ar/retellings) · [Simplified Chinese](https://www.edgepedia.org/zh/retellings) · [Hindi](https://www.edgepedia.org/hi/retellings)
+- Edgepedia Books: [English](https://www.edgepedia.org/books) · [Arabic](https://www.edgepedia.org/ar/books) · [Simplified Chinese](https://www.edgepedia.org/zh/books) · [Hindi](https://www.edgepedia.org/hi/books) · [Spanish](https://www.edgepedia.org/es/books)
+- Visual Retellings (sibling platform): [retellings.ai](https://retellings.ai/)
 - What's new: [www.edgepedia.org/edgepedia/updates](https://www.edgepedia.org/edgepedia/updates)
 - About Edgepedia: [www.edgepedia.org/edgepedia/about](https://www.edgepedia.org/edgepedia/about)
 - Edgepedia offline, in EdgeChat: [www.edgechat.ai/download](https://www.edgechat.ai/download)

@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/logo.svg" width="96" alt="Edgepedia"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>हिन्दी</strong></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>हिन्दी</strong> · <a href="README.es.md">Español</a></p>
 
 # Edgepedia MCP सर्वर — हिंदी में निःशुल्क और खुला विश्वकोश
 
-[हिंदी Edgepedia](https://www.edgepedia.org/hi/) का आधिकारिक MCP (Model Context Protocol) सर्वर। Edgepedia, [Biostate AI](https://www.biostate.ai/) का निःशुल्क, सुव्यवस्थित और स्रोत-सहित विश्वकोश है, जिसमें **हिंदी में 521,000 से अधिक लेख** हैं (अंग्रेज़ी, सरलीकृत चीनी और अरबी के साथ, और 31 भाषाओं में 1.6 मिलियन से अधिक अनुवाद), और यह लगातार बढ़ रहा है। यह सर्वर AI सहायकों को Edgepedia में खोजने और स्रोतों व उद्धरणों सहित पूरे लेख पढ़ने देता है।
+[हिंदी Edgepedia](https://www.edgepedia.org/hi/) का आधिकारिक MCP (Model Context Protocol) सर्वर। Edgepedia, [Biostate AI](https://www.biostate.ai/) का निःशुल्क, सुव्यवस्थित और स्रोत-सहित विश्वकोश है, जिसमें **हिंदी में 521,000 से अधिक लेख** हैं (अंग्रेज़ी, सरलीकृत चीनी, अरबी और स्पेनिश के साथ, और 31 भाषाओं में 2.0 मिलियन से अधिक अनुवाद), और यह लगातार बढ़ रहा है। यह सर्वर AI सहायकों को Edgepedia में खोजने और स्रोतों व उद्धरणों सहित पूरे लेख पढ़ने देता है।
 
 **सर्वर का पता:** `https://www.edgepedia.org/mcp` (Streamable HTTP)। पूरी तरह निःशुल्क, बिना API कुंजी, बिना खाता बनाए, केवल पढ़ने के लिए।
 
@@ -24,11 +24,12 @@
   - [कला और संस्कृति](https://www.edgepedia.org/hi/edgepedia/topic/culture)
   - [खेलकूद, खेल और मनोरंजन](https://www.edgepedia.org/hi/edgepedia/topic/play)
 - **Edgepedia पुस्तकें (हिंदी में, पढ़ने के लिए निःशुल्क):** [www.edgepedia.org/hi/books](https://www.edgepedia.org/hi/books)
-- **Edgepedia पुनर्कथन (हिंदी में):** [www.edgepedia.org/hi/retellings](https://www.edgepedia.org/hi/retellings)
+- **दृश्य पुनर्कथन (सहयोगी मंच):** [retellings.ai](https://retellings.ai/)
 - **डेवलपर दस्तावेज़ और खुला API (हिंदी में):** [www.edgepedia.org/hi/developers](https://www.edgepedia.org/hi/developers)
 
 ## वर्तमान संस्करण और हिंदी कवरेज
 
+- **Edgepedia 2.3.0 (20 दिसंबर 2026):** पूरा स्पेनिश संस्करण जोड़ा गया है, जिसमें सभी 521,111 लेख, पाठ के भीतर 32 लाख से अधिक लिंक, स्पेनिश में विषयों और भौगोलिक स्थानों की संपूर्ण वृक्ष-संरचनाएँ, स्थानीयकृत स्पेनिश यूआरएल और स्थानीयकृत पूर्वावलोकन शामिल हैं; अब सभी 521,111 लेख सरलीकृत चीनी, अरबी, हिंदी और स्पेनिश में उपलब्ध हैं और 31 भाषाओं में 20 लाख से अधिक अनुवाद संग्रहीत हैं।
 - **Edgepedia 2.2.0 (13 दिसंबर 2026):** पूरा विश्वकोश अब हिंदी में उपलब्ध है: सातों विषयों के सभी 521,111 लेख, पाठ के भीतर 2.5 मिलियन से अधिक लिंक, पूरी तरह हिंदी में विषय-वृक्ष और भूगोल-वृक्ष, और हिंदी शीर्षक व सारांश। साथ ही पाठकों के अनुरोध पर लिखे गए 2,047 नए लेख जोड़े गए और 1,968 अन्य लेख अद्यतन किए गए।
 - **Edgepedia 2.1.2 (7 दिसंबर 2026):** पाठकों की रिपोर्ट के आधार पर 19,982 लेख ठीक किए गए।
 - **Edgepedia 2.1.0 और 2.1.1 (28 नवंबर / 4 दिसंबर 2026):** सरलीकृत चीनी और अरबी में सभी 519,064 लेख उपलब्ध हुए, सातों विषयों और भूगोल-वृक्ष के साथ, और हर भाषा में पाठ के भीतर 2.8 मिलियन से अधिक लिंक।
@@ -154,4 +155,4 @@ agent = LlmAgent(
 - ऑफ़लाइन Edgepedia, EdgeChat में: [www.edgechat.ai/download](https://www.edgechat.ai/download)
 - कुछ गड़बड़ है? [रिपोर्ट करें](https://www.edgechat.ai/bugreport), या यहाँ issue खोलें।
 - गोपनीयता नीति: [www.edgepedia.org/hi/edgepedia/privacy](https://www.edgepedia.org/hi/edgepedia/privacy)
-- अंग्रेज़ी संस्करण: [README.md](README.md) · अरबी संस्करण: [README.ar.md](README.ar.md) · सरलीकृत चीनी संस्करण: [README.zh-CN.md](README.zh-CN.md)
+- अंग्रेज़ी संस्करण: [README.md](README.md) · अरबी संस्करण: [README.ar.md](README.ar.md) · सरलीकृत चीनी संस्करण: [README.zh-CN.md](README.zh-CN.md) · स्पेनिश संस्करण: [README.es.md](README.es.md)

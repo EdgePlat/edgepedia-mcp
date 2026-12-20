@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/logo.svg" width="96" alt="Edgepedia"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <strong>简体中文</strong> · <a href="README.hi.md">हिन्दी</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <strong>简体中文</strong> · <a href="README.hi.md">हिन्दी</a> · <a href="README.es.md">Español</a></p>
 
 # Edgepedia MCP 服务器 — 免费开放的简体中文百科全书
 
-[Edgepedia 简体中文百科](https://www.edgepedia.org/zh/)官方 MCP（Model Context Protocol）服务器，由 [Biostate AI](https://www.biostate.ai/) 维护，收录超过 **521,000 篇带引用来源的简体中文百科条目**（以及完整的英文、阿拉伯语和印地语全库，总计 31 种语言超过 160 万篇译文），持续更新。可让各类 AI 助手直接检索并阅读完整百科条目与参考文献。
+[Edgepedia 简体中文百科](https://www.edgepedia.org/zh/)官方 MCP（Model Context Protocol）服务器，由 [Biostate AI](https://www.biostate.ai/) 维护，收录超过 **521,000 篇带引用来源的简体中文百科条目**（以及完整的英文、阿拉伯语、印地语和西班牙语全库，总计 31 种语言超过 200 万篇译文），持续更新。可让各类 AI 助手直接检索并阅读完整百科条目与参考文献。
 
 **服务器地址：** `https://www.edgepedia.org/mcp`（Streamable HTTP）。无需 API Key、无需注册、只读访问、免费使用。
 
@@ -24,15 +24,16 @@
   - [艺术与文化](https://www.edgepedia.org/zh/edgepedia/topic/culture)
   - [体育、游戏与休闲](https://www.edgepedia.org/zh/edgepedia/topic/play)
 - **Edgepedia 图书（简体中文）：** [www.edgepedia.org/zh/books](https://www.edgepedia.org/zh/books)
-- **Edgepedia 视觉重述（简体中文）：** [www.edgepedia.org/zh/retellings](https://www.edgepedia.org/zh/retellings)
+- **视觉重述（姊妹平台）：** [retellings.ai](https://retellings.ai/)
 - **开发者文档与开放 API（简体中文）：** [www.edgepedia.org/zh/developers](https://www.edgepedia.org/zh/developers)
 
 ## 当前版本与中文覆盖
 
-- **Edgepedia 2.2.0（2026 年 12 月 13 日）：** 新增完整的印地语百科全书、2,047 篇应读者请求撰写的新文章，并更新了另外 1,968 篇文章；全部 521,111 篇条目均提供简体中文、阿拉伯语与印地语版本。
+- **Edgepedia 2.3.0（2026 年 12 月 20 日）：** 新增完整的西班牙语版本，涵盖全部 521,111 篇文章，包含超过 320 万条正文内链接、完整的西班牙语主题树和地理树、本地化的西班牙语 URL 以及本地化预览；全部 521,111 篇条目现均提供简体中文、阿拉伯语、印地语和西班牙语版本，31 种语言累计存储超过 200 万篇译文。
+- **Edgepedia 2.2.0（2026 年 12 月 13 日）：** 新增完整的印地语百科全书、2,047 篇应读者请求撰写的新文章，并更新了另外 1,968 篇文章。
 - **Edgepedia 2.1.2（2026 年 12 月 7 日）：** 根据读者反馈修复了 19,982 篇条目。
 - **Edgepedia 2.1.0 & 2.1.1（2026 年 11 月 28 日 / 12 月 4 日）：** 完整上线全部 519,064 篇简体中文与阿拉伯语百科条目，覆盖全部七大分类与地理主题树，各自内置超过 280 万条站内链接。
-- 调用任意 MCP 工具（`search`、`fetch`、`related`、`connect`、`resolve`）时均可传入 `lang: "zh"`（或向 `/api/v1/*` 接口传入 `?lang=zh`）以返回简体中文标题、摘要、分类、链接与正文；索引完整收录全部 521,111 篇简体中文、阿拉伯语与印地语条目标题，`fetch` 的全部高级检索选项（批量拉取最多 10 篇 `ids`、按章节 `section`、按脚本感知 Token 预算 `max_tokens`、含中文无空格分词的段落检索 `query` 以及 `citations: false`）均完整支持简体中文及全部 31 种语言。
+- 调用任意 MCP 工具（`search`、`fetch`、`related`、`connect`、`resolve`）时均可传入 `lang: "zh"`（或向 `/api/v1/*` 接口传入 `?lang=zh`）以返回简体中文标题、摘要、分类、链接与正文；索引完整收录全部 521,111 篇简体中文、阿拉伯语、印地语与西班牙语条目标题，`fetch` 的全部高级检索选项（批量拉取最多 10 篇 `ids`、按章节 `section`、按脚本感知 Token 预算 `max_tokens`、含中文无空格分词的段落检索 `query` 以及 `citations: false`）均完整支持简体中文及全部 31 种语言。
 
 英文语料为 Edgepedia 2.2.0，共 521,111 篇条目；API 根地址与 MCP 初始化信息均报告 `corpus_version` 2.2.0。
 
@@ -154,4 +155,4 @@ agent = LlmAgent(
 - 离线使用 Edgepedia（EdgeChat 应用）：[www.edgechat.ai/download](https://www.edgechat.ai/download)
 - 发现问题？[提交报告](https://www.edgechat.ai/bugreport)，或在本仓库提交 issue。
 - 隐私政策：[www.edgepedia.org/zh/edgepedia/privacy](https://www.edgepedia.org/zh/edgepedia/privacy)
-- 英文版文档：[README.md](README.md) · 阿拉伯语版文档：[README.ar.md](README.ar.md) · 印地语版文档：[README.hi.md](README.hi.md)
+- 英文版文档：[README.md](README.md) · 阿拉伯语版文档：[README.ar.md](README.ar.md) · 印地语版文档：[README.hi.md](README.hi.md) · 西班牙语版文档：[README.es.md](README.es.md)
