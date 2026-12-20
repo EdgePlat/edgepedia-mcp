@@ -2,9 +2,9 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.hi.md">हिन्दी</a> · <strong>Español</strong></p>
 
-# Servidor MCP de Edgepedia
+# Servidor MCP de Edgepedia — Enciclopedia gratuita y abierta en español
 
-El servidor MCP oficial de [Edgepedia](https://www.edgepedia.org), una enciclopedia gratuita de [Biostate AI](https://www.biostate.ai/): más de 521.000 artículos con referencias en 31 idiomas, y en constante crecimiento. Permite a un asistente de IA buscar en Edgepedia y leer artículos completos.
+El servidor MCP oficial de [Edgepedia en español](https://www.edgepedia.org/es/), una enciclopedia gratuita, estructurada y con citas de [Biostate AI](https://www.biostate.ai/): **más de 521.000 artículos con referencias en español** (junto con los corpus completos en inglés, chino simplificado, árabe e hindi, y más de 2 millones de traducciones en 31 idiomas), y en constante crecimiento. Permite a un asistente de IA buscar en Edgepedia y leer artículos completos con sus fuentes.
 
 **Dirección:** `https://www.edgepedia.org/mcp` (HTTP con transmisión). Sin clave, sin registro y de solo lectura.
 
@@ -12,19 +12,34 @@ El servidor MCP oficial de [Edgepedia](https://www.edgepedia.org), una enciclope
 
 Incluido en el [Registro de MCP oficial](https://registry.modelcontextprotocol.io/v0/servers?search=ai.edgechat/edgepedia) como `ai.edgechat/edgepedia` y en la [Galería de extensiones de Gemini CLI](https://geminicli.com/extensions).
 
+## Explorar Edgepedia en español
+
+- **Portada en español:** [www.edgepedia.org/es/](https://www.edgepedia.org/es/)
+- **Siete áreas de conocimiento (521.111 artículos en español, más de 3,2 millones de enlaces dentro del texto):**
+  - [Mundo físico y matemáticas](https://www.edgepedia.org/es/edgepedia/topic/physical)
+  - [Vida y salud](https://www.edgepedia.org/es/edgepedia/topic/life)
+  - [Lugares y geografía](https://www.edgepedia.org/es/edgepedia/topic/places)
+  - [Tecnología y entorno construido](https://www.edgepedia.org/es/edgepedia/topic/technology)
+  - [Sociedad e historia](https://www.edgepedia.org/es/edgepedia/topic/society)
+  - [Arte y cultura](https://www.edgepedia.org/es/edgepedia/topic/culture)
+  - [Deportes, juegos y ocio](https://www.edgepedia.org/es/edgepedia/topic/play)
+- **Libros de Edgepedia (en español, lectura gratuita):** [www.edgepedia.org/es/books](https://www.edgepedia.org/es/books)
+- **Relatos visuales (plataforma hermana):** [retellings.ai](https://retellings.ai/)
+- **Documentación para desarrolladores y API abierta (en español):** [www.edgepedia.org/es/developers](https://www.edgepedia.org/es/developers)
+
 ## Edgepedia 2.3.0
 
-[Edgepedia 2.3.0](https://www.edgepedia.org/edgepedia/updates#2.3.0) (20 de diciembre de 2026) incorpora la edición completa en español, que abarca los 521.111 artículos con más de 3,2 millones de enlaces dentro del texto, árboles completos de temas y geografía en español, URL adaptadas al español y vistas previas localizadas. Los 521.111 artículos ya están disponibles en chino simplificado, árabe, hindi y español, cada idioma con más de 2,5 millones de enlaces dentro del texto, árboles completos de temas y geografía, URL localizadas y títulos y resúmenes localizados; hay más de 2 millones de traducciones almacenadas en 31 idiomas. Pase `lang` a cualquier herramienta MCP (`search`, `fetch`, `related`, `connect` o `resolve`), o `?lang=` en las rutas `/api/v1/*`, para obtener títulos, resúmenes y temas localizados, así como traducciones almacenadas; la búsqueda indexa los 521.111 títulos en chino simplificado, árabe, hindi y español junto con los nombres en inglés y los alternativos.
+[Edgepedia 2.3.0](https://www.edgepedia.org/es/edgepedia/updates#2.3.0) (20 de diciembre de 2026) incorpora la edición completa en español, que abarca los 521.111 artículos con más de 3,2 millones de enlaces dentro del texto, árboles completos de temas y geografía en español, URL adaptadas al español y vistas previas localizadas. Los 521.111 artículos ya están disponibles en chino simplificado, árabe, hindi y español, cada idioma con más de 2,5 millones de enlaces dentro del texto, árboles completos de temas y geografía, URL localizadas y títulos y resúmenes localizados; hay más de 2 millones de traducciones almacenadas en 31 idiomas. Pase `lang: "es"` a cualquier herramienta MCP (`search`, `fetch`, `related`, `connect` o `resolve`), o `?lang=es` en las rutas `/api/v1/*`, para obtener títulos, resúmenes, temas y textos localizados; la búsqueda indexa los 521.111 títulos en chino simplificado, árabe, hindi y español junto con los nombres en inglés y los alternativos.
 
-[Edgepedia 2.2.0](https://www.edgepedia.org/edgepedia/updates#2.2.0) (13 de diciembre de 2026) incorpora la enciclopedia completa en hindi, 2.047 artículos nuevos solicitados por los lectores y actualizaciones de otros 1.968.
+[Edgepedia 2.2.0](https://www.edgepedia.org/es/edgepedia/updates#2.2.0) (13 de diciembre de 2026) incorpora la enciclopedia completa en hindi, 2.047 artículos nuevos solicitados por los lectores y actualizaciones de otros 1.968.
 
-[Edgepedia 2.1.2](https://www.edgepedia.org/edgepedia/updates#2.1.2) (7 de diciembre de 2026) corrigió 19.982 artículos a partir de los errores notificados por los usuarios.
+[Edgepedia 2.1.2](https://www.edgepedia.org/es/edgepedia/updates#2.1.2) (7 de diciembre de 2026) corrigió 19.982 artículos a partir de los errores notificados por los usuarios.
 
-[Edgepedia 2.1.1](https://www.edgepedia.org/edgepedia/updates#2.1.1) (4 de diciembre de 2026) amplió la cobertura en árabe a los 519.064 artículos de los 7 temas —además de la cobertura completa en chino simplificado desde [Edgepedia 2.1.0](https://www.edgepedia.org/edgepedia/updates#2.1.0)—, con más de 2,8 millones de enlaces dentro del texto en cada idioma, árboles completos de temas y geografía en árabe, vistas previas localizadas en árabe, correcciones específicas de calidad y enlaces en 2.223 artículos en chino simplificado y más de 1,12 millones de traducciones almacenadas en 31 idiomas (los corpus completos de otros idiomas llegarán en las próximas semanas). Pase `lang` a cualquier herramienta MCP (`search`, `fetch`, `related`, `connect` o `resolve`), o `?lang=` en las rutas `/api/v1/*`, para obtener títulos, resúmenes y temas localizados, así como traducciones almacenadas; las opciones de `fetch` (`ids`, `section`, `max_tokens`, `query` y `citations: false`) funcionan en los 31 idiomas, y la búsqueda indexa los 519.064 títulos en chino simplificado y los 519.064 en árabe junto con los nombres en inglés y los alternativos.
+[Edgepedia 2.1.1](https://www.edgepedia.org/es/edgepedia/updates#2.1.1) (4 de diciembre de 2026) amplió la cobertura en árabe a los 519.064 artículos de los 7 temas —además de la cobertura completa en chino simplificado desde [Edgepedia 2.1.0](https://www.edgepedia.org/es/edgepedia/updates#2.1.0)—, con más de 2,8 millones de enlaces dentro del texto en cada idioma, árboles completos de temas y geografía en árabe, vistas previas localizadas en árabe, correcciones específicas de calidad y enlaces en 2.223 artículos en chino simplificado y más de 1,12 millones de traducciones almacenadas en 31 idiomas.
 
 El corpus en inglés es Edgepedia 2.2.0 y contiene 521.111 artículos; la raíz de la API y la inicialización de MCP indican `corpus_version` 2.2.0.
 
-Versiones anteriores: [actualizaciones de Edgepedia](https://www.edgepedia.org/edgepedia/updates).
+Versiones anteriores: [actualizaciones de Edgepedia](https://www.edgepedia.org/es/edgepedia/updates).
 
 Consulte [la raíz de la API](https://www.edgepedia.org/api/v1) para conocer los metadatos actuales de `corpus_version`, `corpus_updated` y `release_notes`. Las instrucciones de inicialización de MCP incluyen los mismos metadatos. Las versiones del corpus y las del paquete MCP son independientes: el corpus 1.9 no implica que la versión del paquete MCP sea la 1.9.
 
@@ -105,7 +120,7 @@ Las cinco herramientas están marcadas como de solo lectura. Pruebe a preguntar:
 
 ## Tarjetas de referencia
 
-Use el [creador de tarjetas de referencia](https://www.edgepedia.org/developers#reference-cards) para buscar un artículo, elegir la apariencia automática, clara u oscura y copiar el código de inserción. Cada tarjeta muestra el título, el resumen publicado completo, la atribución a Edgepedia y un enlace al artículo completo. El script opcional de ajuste de tamaño adapta la altura del iframe; sin él, la tarjeta sigue siendo legible y permite desplazarse por su contenido.
+Use el [creador de tarjetas de referencia](https://www.edgepedia.org/es/developers#reference-cards) para buscar un artículo, elegir la apariencia automática, clara u oscura y copiar el código de inserción. Cada tarjeta muestra el título, el resumen publicado completo, la atribución a Edgepedia y un enlace al artículo completo. El script opcional de ajuste de tamaño adapta la altura del iframe; sin él, la tarjeta sigue siendo legible y permite desplazarse por su contenido.
 
 El [ejemplo HTML](examples/reference-card.html) independiente inserta el [argumento diagonal de Cantor](https://www.edgepedia.org/embed/ep9kcz7eym?theme=auto), con el identificador canónico de artículo `ep9kcz7eym`:
 
@@ -119,7 +134,7 @@ El [ejemplo HTML](examples/reference-card.html) independiente inserta el [argume
 
 ## ¿No tiene un cliente MCP?
 
-- **API JSON directa**, con las mismas operaciones de lectura: [www.edgepedia.org/developers](https://www.edgepedia.org/developers) ([OpenAPI](https://www.edgepedia.org/openapi.json)). Cada artículo también está disponible en Markdown en su propia dirección: [www.edgepedia.org/koala.md](https://www.edgepedia.org/koala.md).
+- **API JSON directa**, con las mismas operaciones de lectura: [www.edgepedia.org/es/developers](https://www.edgepedia.org/es/developers) ([OpenAPI](https://www.edgepedia.org/openapi.json)). Cada artículo también está disponible en Markdown en su propia dirección: [www.edgepedia.org/es/koala.md](https://www.edgepedia.org/es/koala.md).
 - **Habilidad para agentes:** [`skills/edgepedia/SKILL.md`](skills/edgepedia/SKILL.md) enseña a un agente a usar esa API.
 - **Ejemplos** en [`examples/`](examples): `curl`, Python, JavaScript y Google ADK (`McpToolset`).
 
@@ -134,19 +149,19 @@ El [ejemplo HTML](examples/reference-card.html) independiente inserta el [argume
 
 ## Licencia
 
-Los artículos se publican bajo la [Licencia Comunitaria de Edgepedia 1.1](https://www.edgepedia.org/edgepedia/license): son gratuitos con atribución, incluido el uso comercial, y el entrenamiento de IA está abierto a todos. Para otros usos, las organizaciones con ingresos superiores a 100 millones de dólares estadounidenses o con más de 100 millones de usuarios mensuales deben obtener una licencia aparte. Muestre la línea `credit` de cada artículo, con su enlace, dondequiera que muestre su texto.
+Los artículos se publican bajo la [Licencia Comunitaria de Edgepedia 1.1](https://www.edgepedia.org/es/edgepedia/license): son gratuitos con atribución, incluido el uso comercial, y el entrenamiento de IA está abierto a todos. Para otros usos, las organizaciones con ingresos superiores a 100 millones de dólares estadounidenses o con más de 100 millones de usuarios mensuales deben obtener una licencia aparte. Muestre la línea `credit` de cada artículo, con su enlace, dondequiera que muestre su texto.
 
 Los archivos propios de este repositorio (documentación, configuración y ejemplos) se publican bajo la [Licencia MIT](LICENSE).
 
 ## Enlaces
 
-- Leer Edgepedia: [inglés](https://www.edgepedia.org/) · [árabe (العربية)](https://www.edgepedia.org/ar/) · [chino simplificado (简体中文)](https://www.edgepedia.org/zh/) · [hindi (हिन्दी)](https://www.edgepedia.org/hi/) · [español (Español)](https://www.edgepedia.org/es/)
+- Leer Edgepedia: [español (Español)](https://www.edgepedia.org/es/) · [inglés](https://www.edgepedia.org/) · [árabe (العربية)](https://www.edgepedia.org/ar/) · [chino simplificado (简体中文)](https://www.edgepedia.org/zh/) · [hindi (हिन्दी)](https://www.edgepedia.org/hi/)
 - Descargar el corpus en inglés: [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
 - Entorno para LLM locales: [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
-- Libros de Edgepedia: [inglés](https://www.edgepedia.org/books) · [árabe](https://www.edgepedia.org/ar/books) · [chino simplificado](https://www.edgepedia.org/zh/books) · [hindi](https://www.edgepedia.org/hi/books) · [español](https://www.edgepedia.org/es/books)
+- Libros de Edgepedia: [español](https://www.edgepedia.org/es/books) · [inglés](https://www.edgepedia.org/books) · [árabe](https://www.edgepedia.org/ar/books) · [chino simplificado](https://www.edgepedia.org/zh/books) · [hindi](https://www.edgepedia.org/hi/books)
 - Relatos visuales (plataforma hermana): [retellings.ai](https://retellings.ai/)
-- Novedades: [www.edgepedia.org/edgepedia/updates](https://www.edgepedia.org/edgepedia/updates)
-- Acerca de Edgepedia: [www.edgepedia.org/edgepedia/about](https://www.edgepedia.org/edgepedia/about)
+- Novedades: [www.edgepedia.org/es/edgepedia/updates](https://www.edgepedia.org/es/edgepedia/updates)
+- Acerca de Edgepedia: [www.edgepedia.org/es/edgepedia/about](https://www.edgepedia.org/es/edgepedia/about)
 - Edgepedia sin conexión, en EdgeChat: [www.edgechat.ai/download](https://www.edgechat.ai/download)
 - ¿Algo no funciona? [Notifíquelo](https://www.edgechat.ai/bugreport) o abra una incidencia aquí.
-- Privacidad: [www.edgepedia.org/edgepedia/privacy](https://www.edgepedia.org/edgepedia/privacy)
+- Privacidad: [www.edgepedia.org/es/edgepedia/privacy](https://www.edgepedia.org/es/edgepedia/privacy)
