@@ -12,7 +12,7 @@ async function call(tool, args) {
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: tool, arguments: args } }),
   });
   const { result } = await response.json();
-  return JSON.parse(result.content[0].text);
+  return result.structuredContent ?? JSON.parse(result.content[0].text);
 }
 
 const subject = process.argv.slice(2).join(' ') || 'Mount Fuji';

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (2026-12-25)
+- Bumped `ai.edgechat/edgepedia` to `1.3.0` across `server.json`, `plugin.json`, and `gemini-extension.json`, and republished to the Official MCP Registry with `ai.edgechat/tools-sha256: c7cb6351a02998a97ea8495e3b1679ac5bd3a1a3d3dc7a99f8426da49b46b801` covering all nine live read-only tools across Encyclopedia, Edgepedia Dictionary (`v1.0.0`), and Edgepedia Science Genes (`v1.0.0`).
+- Added `dictionary_define` and `dictionary_search` read-only MCP tools plus the `edgepedia://dictionary/{pair}/{slug}` resource template (with context-aware `{pair}` and `{slug}` completion) and matching `/api/v1/dictionary*` REST endpoints (`source_lang` and `target_lang` parameters with Simplified Chinese, Arabic, and Hindi script auto-detection, plain-language `mode: "simple"` filtering both explicit and hate-speech senses, and canonical `https://dictionary.edgepedia.org/...` links and credit).
+- Documented `science_gene_search` and `science_gene_fetch` read-only MCP tools and `/api/v1/genes*` REST endpoints covering 19,302 human protein-coding genes on Edgepedia Science (`v1.0.0`).
+- Updated `README.md`, `README.ar.md`, `README.zh-CN.md`, `README.hi.md`, `README.es.md`, `skills/edgepedia/SKILL.md` (expanding `## Security Note` to cover encyclopedia articles, human gene records/files, and dictionary definitions, examples, and entries), `llms-install.md`, `plugin.json`, `gemini-extension.json`, `examples/curl.sh`, `examples/client.mjs`, `examples/client.py`, `examples/google_adk.py`, and `server.json`.
+
 ## Edgepedia 2.3.0 docs sync — 2026-12-20
 - Updated `README.md`, `README.ar.md`, `README.zh-CN.md`, `README.hi.md`, and `skills/edgepedia/SKILL.md` for Edgepedia 2.3.0 (the complete Spanish edition covering all 521,111 articles with over 3.2 million in-text links, full Spanish topic and geography trees, localized Spanish URLs, and localized previews: all 521,111 articles in Simplified Chinese, Arabic, Hindi, and Spanish, and over 2.0 million stored translations across 31 languages), and added `README.es.md`. MCP server version (`1.2.4`) and `ai.edgechat/tools-sha256` are unchanged.
 

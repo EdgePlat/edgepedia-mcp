@@ -12,10 +12,11 @@ def call(tool, arguments):
         "Content-Type": "application/json",
         "Accept": "application/json, text/event-stream",
         "MCP-Protocol-Version": "2025-06-18",
+        "User-Agent": "edgepedia-mcp-example/1.3.0",
     })
     with urllib.request.urlopen(request) as response:
         result = json.load(response)["result"]
-    return json.loads(result["content"][0]["text"])
+    return result["structuredContent"] if "structuredContent" in result else json.loads(result["content"][0]["text"])
 
 
 subject = " ".join(sys.argv[1:]) or "Mount Fuji"

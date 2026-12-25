@@ -4,7 +4,7 @@
 
 # Servidor MCP de Edgepedia — Enciclopedia gratuita y abierta en español
 
-El servidor MCP oficial de [Edgepedia en español](https://www.edgepedia.org/es/), una enciclopedia gratuita, estructurada y con citas de [Biostate AI](https://www.biostate.ai/): **más de 521.000 artículos con referencias en español** (junto con los corpus completos en inglés, chino simplificado, árabe e hindi, y más de 2 millones de traducciones en 31 idiomas), y en constante crecimiento. Permite a un asistente de IA buscar en Edgepedia y leer artículos completos con sus fuentes.
+El servidor MCP oficial de [Edgepedia en español](https://www.edgepedia.org/es/), [Edgepedia Dictionary](https://dictionary.edgepedia.org/) y [Edgepedia Science (genes humanos)](https://science.edgepedia.org/genes), recursos gratuitos de conocimiento de EdgePlat ([Biostate AI](https://www.biostate.ai/)): **más de 521.000 artículos enciclopédicos con referencias en español** (junto con los corpus completos en inglés, chino simplificado, árabe e hindi, y más de 2 millones de traducciones en 31 idiomas), **19.302 páginas de genes humanos codificantes de proteínas** con hasta 12 archivos de datos por gen, y **más de 645.000 entradas monolingües y 2.580.000 entradas bilingües** en 20 pares lingüísticos dirigidos. Permite a un asistente de IA buscar en Edgepedia, leer artículos completos con sus fuentes, inspeccionar registros y archivos de genes humanos y consultar definiciones, modismos, sinónimos, antónimos y traducciones bilingües.
 
 **Dirección:** `https://www.edgepedia.org/mcp` (HTTP con transmisión). Sin clave, sin registro y de solo lectura.
 
@@ -23,13 +23,21 @@ Incluido en el [Registro de MCP oficial](https://registry.modelcontextprotocol.i
   - [Sociedad e historia](https://www.edgepedia.org/es/edgepedia/topic/society)
   - [Arte y cultura](https://www.edgepedia.org/es/edgepedia/topic/culture)
   - [Deportes, juegos y ocio](https://www.edgepedia.org/es/edgepedia/topic/play)
+- **Diccionario de Edgepedia (multilingüe y bilingüe):** [dictionary.edgepedia.org](https://dictionary.edgepedia.org/)
+- **Edgepedia Science (genes humanos):** [science.edgepedia.org/genes](https://science.edgepedia.org/genes) ([fuentes, licencias y créditos](https://science.edgepedia.org/credits))
 - **Libros de Edgepedia (en español, lectura gratuita):** [www.edgepedia.org/es/books](https://www.edgepedia.org/es/books)
 - **Relatos visuales (plataforma hermana):** [retellings.ai](https://retellings.ai/)
 - **Documentación para desarrolladores y API abierta (en español):** [www.edgepedia.org/es/developers](https://www.edgepedia.org/es/developers)
 
+## Edgepedia Dictionary v1.0.0 y Edgepedia Science Genes v1.0.0 (MCP 1.3.0)
+
+[Edgepedia Dictionary](https://dictionary.edgepedia.org/) (24 de diciembre de 2026) se incorpora a este mismo servidor MCP y API JSON sin clave (`https://www.edgepedia.org/api/v1/dictionary*`) con 645.724 entradas monolingües activas (1.087.119 acepciones) y 2.582.896 entradas bilingües en 20 pares dirigidos entre inglés (`en`), chino simplificado (`zh`), árabe (`ar`), hindi (`hi`) y español (`es`). Dos herramientas de solo lectura (`dictionary_define` y `dictionary_search`) y la plantilla de recurso `edgepedia://dictionary/{pair}/{slug}` ofrecen definiciones completas, modo sencillo (`mode: "simple"`, que omite acepciones explícitas y de discurso de odio), ejemplos de uso, sinónimos, antónimos y traducciones bilingües mediante los parámetros `source_lang` y `target_lang` (manteniendo `lang` dedicado a la localización enciclopédica en 31 idiomas).
+
+[Edgepedia Science Genes](https://science.edgepedia.org/genes) (24 de diciembre de 2026, publicación de datos `v1.0.0`) añade 19.302 páginas de genes humanos codificantes de proteínas y hasta 12 archivos de datos por gen (secuencia genómica GRCh38, transcritos y proteínas MANE y GENCODE, exones, variantes ClinVar, expresión tisular GTEx, artículos de PubMed y estructura de AlphaFold DB) en `/api/v1/genes*` y mediante dos herramientas MCP de solo lectura (`science_gene_search` y `science_gene_fetch`). Consulte `https://science.edgepedia.org/credits` para ver fuentes, licencias y créditos (See https://science.edgepedia.org/credits for sources, licenses, and credits info.).
+
 ## Edgepedia 2.3.0
 
-[Edgepedia 2.3.0](https://www.edgepedia.org/es/edgepedia/updates#2.3.0) (20 de diciembre de 2026) incorpora la edición completa en español, que abarca los 521.111 artículos con más de 3,2 millones de enlaces dentro del texto, árboles completos de temas y geografía en español, URL adaptadas al español y vistas previas localizadas. Los 521.111 artículos ya están disponibles en chino simplificado, árabe, hindi y español, cada idioma con más de 2,5 millones de enlaces dentro del texto, árboles completos de temas y geografía, URL localizadas y títulos y resúmenes localizados; hay más de 2 millones de traducciones almacenadas en 31 idiomas. Pase `lang: "es"` a cualquier herramienta MCP (`search`, `fetch`, `related`, `connect` o `resolve`), o `?lang=es` en las rutas `/api/v1/*`, para obtener títulos, resúmenes, temas y textos localizados; la búsqueda indexa los 521.111 títulos en chino simplificado, árabe, hindi y español junto con los nombres en inglés y los alternativos.
+[Edgepedia 2.3.0](https://www.edgepedia.org/es/edgepedia/updates#2.3.0) (20 de diciembre de 2026) incorpora la edición completa en español, que abarca los 521.111 artículos con más de 3,2 millones de enlaces dentro del texto, árboles completos de temas y geografía en español, URL adaptadas al español y vistas previas localizadas. Los 521.111 artículos ya están disponibles en chino simplificado, árabe, hindi y español, cada idioma con más de 2,5 millones de enlaces dentro del texto, árboles completos de temas y geografía, URL localizadas y títulos y resúmenes localizados; hay más de 2 millones de traducciones almacenadas en 31 idiomas. Pase `lang: "es"` a cualquier herramienta MCP enciclopédica (`search`, `fetch`, `related`, `connect` o `resolve`), o `?lang=es` en las rutas enciclopédicas `/api/v1/*`, para obtener títulos, resúmenes, temas y textos localizados; la búsqueda indexa los 521.111 títulos en chino simplificado, árabe, hindi y español junto con los nombres en inglés y los alternativos.
 
 [Edgepedia 2.2.0](https://www.edgepedia.org/es/edgepedia/updates#2.2.0) (13 de diciembre de 2026) incorpora la enciclopedia completa en hindi, 2.047 artículos nuevos solicitados por los lectores y actualizaciones de otros 1.968.
 
@@ -109,10 +117,17 @@ agent = LlmAgent(
 | `related` | `id`: el identificador de un artículo; `lang` (opcional) | Artículos relacionados: los del mismo tema, algunos de cada tema cercano y sus vecinos geográficos, con títulos, enlaces y nombres de temas localizados cuando se establece `lang`. |
 | `connect` | `from`, `to`: dos identificadores de artículos; `lang` (opcional) | La cadena más corta de enlaces dentro del texto entre un artículo y otro (como máximo 6 saltos), con la oración que contiene cada enlace y títulos y enlaces localizados cuando se establece `lang`. |
 | `resolve` | `name`, `context` (opcional), `lang` (opcional) | A qué artículo se refiere un nombre (en inglés o en su escritura original), con un grado de confianza y las alternativas («Jaguar» junto a «fabricante británico de automóviles» es Jaguar Land Rover; junto a «gran felino» es el animal); el resultado se localiza cuando se establece `lang`. |
+| `dictionary_define` | `term`, `source_lang` (opcional), `target_lang` (opcional), `mode` (`"full"` o `"simple"`), `include_source` (opcional) | **Llámela primero** para palabras, frases, modismos, jerga, sinónimos, antónimos, definiciones en lenguaje sencillo (`mode: "simple"`) o traducciones bilingües entre inglés, chino simplificado, árabe, hindi y español. Detecta automáticamente escritura china simplificada, árabe e hindi si se omite `source_lang`, resuelve chino tradicional a simplificado, diacríticos árabes, alias y romanizaciones (Pinyin, Hinglish, Arabizi) en una sola llamada, y devuelve enlaces canónicos `https://dictionary.edgepedia.org/...` con línea `credit`. |
+| `dictionary_search` | `query`, `source_lang` (opcional), `target_lang` (opcional), `limit` (1–20, predeterminado 10) | Autocompletado por prefijo, alias y romanización para encontrar lemas cuando aún no conoce la ortografía exacta. |
+| `science_gene_search` | `query`, `fields` (opcional), `include_text` (opcional) | Busca cualquiera de los 19.302 genes humanos codificantes de proteínas por símbolo (`BRCA1`), alias (`MEK1`), identificador de base de datos (`HGNC`, `Ensembl`, `NCBI Gene`, `UniProt`) o palabras de su nombre. Devuelve datos clave con fuentes, URL `https://science.edgepedia.org/genes/...`, archivos disponibles y metadatos de versión y créditos. |
+| `science_gene_fetch` | `gene`, `file`, `match` (opcional), `columns` (opcional), `transcript` (opcional), `rows`, `row_offset`, `limit`, `offset` | Lee uno de los archivos de datos de un gen (`record.json`, `genomic.fa.gz`, `mane.cdna.fa`, `mane.cds.fa`, `mane.protein.fa`, `transcripts.fa.gz`, `proteins.fa.gz`, `exons.tsv`, `clinvar.tsv.gz`, `expression.tsv`, `papers.tsv`, `structure.pdb.gz`) paginado por filas o caracteres, con metadatos de SHA-256 y créditos. |
 
-Las cinco herramientas están marcadas como de solo lectura. Pruebe a preguntar:
+Las nueve herramientas están marcadas como de solo lectura (junto con la plantilla de recurso `edgepedia://dictionary/{pair}/{slug}` con autocompletado para `{pair}` y `{slug}`). Pruebe a preguntar:
 
 - *¿Cuándo fue la última erupción del monte Fuji? Usa Edgepedia.*
+- *Define la expresión en chino simplificado «怀璧其罪» en español usando Edgepedia Dictionary.*
+- *Dame una definición sencilla y sinónimos de «efímero» en Edgepedia Dictionary.*
+- *Busca el gen humano BRCA1 en Edgepedia Science y muestra los tejidos con mayor expresión.*
 - *¿Qué es Mwindo Fossae en Plutón? Usa Edgepedia.*
 - *¿Quién fue Zhu Yuanzhang? Usa Edgepedia.*
 - *¿Qué relación hay entre Marie Curie y el monte Fuji? Usa Edgepedia.*
@@ -149,13 +164,17 @@ El [ejemplo HTML](examples/reference-card.html) independiente inserta el [argume
 
 ## Licencia
 
-Los artículos se publican bajo la [Licencia Comunitaria de Edgepedia 1.1](https://www.edgepedia.org/es/edgepedia/license): son gratuitos con atribución, incluido el uso comercial, y el entrenamiento de IA está abierto a todos. Para otros usos, las organizaciones con ingresos superiores a 100 millones de dólares estadounidenses o con más de 100 millones de usuarios mensuales deben obtener una licencia aparte. Muestre la línea `credit` de cada artículo, con su enlace, dondequiera que muestre su texto.
+Los artículos se publican bajo la [Licencia Comunitaria de Edgepedia 1.1](https://www.edgepedia.org/es/edgepedia/license) y las entradas del Diccionario bajo la [Licencia Comunitaria de Edgepedia 1.1 (Entradas del Diccionario)](https://dictionary.edgepedia.org/license): son gratuitos con atribución, incluido el uso comercial, y el entrenamiento de IA está abierto a todos. Para otros usos, las organizaciones con ingresos superiores a 100 millones de dólares estadounidenses o con más de 100 millones de usuarios mensuales deben obtener una licencia aparte. Muestre la línea `credit` de cada artículo o entrada del diccionario, con su enlace, dondequiera que muestre su texto.
+
+Las páginas y archivos de datos de genes humanos de Edgepedia Science **no** están cubiertos por la Licencia Comunitaria de Edgepedia 1.1. Agregan bases de datos bioinformáticas públicas bajo sus respectivas licencias y atribuciones: consulte [science.edgepedia.org/credits](https://science.edgepedia.org/credits) (See https://science.edgepedia.org/credits for sources, licenses, and credits info.).
 
 Los archivos propios de este repositorio (documentación, configuración y ejemplos) se publican bajo la [Licencia MIT](LICENSE).
 
 ## Enlaces
 
-- Leer Edgepedia: [español (Español)](https://www.edgepedia.org/es/) · [inglés](https://www.edgepedia.org/) · [árabe (العربية)](https://www.edgepedia.org/ar/) · [chino simplificado (简体中文)](https://www.edgepedia.org/zh/) · [hindi (हिन्दी)](https://www.edgepedia.org/hi/)
+- Leer Edgepedia: [español](https://www.edgepedia.org/es/) · [inglés](https://www.edgepedia.org/) · [árabe (العربية)](https://www.edgepedia.org/ar/) · [chino simplificado (简体中文)](https://www.edgepedia.org/zh/) · [hindi (हिन्दी)](https://www.edgepedia.org/hi/)
+- Edgepedia Dictionary: [dictionary.edgepedia.org](https://dictionary.edgepedia.org/) (más de 645.000 entradas monolingües y 20 pares bilingües entre inglés, chino simplificado, árabe, hindi y español)
+- Edgepedia Science (genes humanos): [science.edgepedia.org/genes](https://science.edgepedia.org/genes) (19.302 genes humanos codificantes de proteínas; [fuentes, licencias y créditos](https://science.edgepedia.org/credits))
 - Descargar el corpus en inglés: [Hugging Face (`EdgePlat/edgepedia`)](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
 - Entorno para LLM locales: [github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
 - Libros de Edgepedia: [español](https://www.edgepedia.org/es/books) · [inglés](https://www.edgepedia.org/books) · [árabe](https://www.edgepedia.org/ar/books) · [chino simplificado](https://www.edgepedia.org/zh/books) · [hindi](https://www.edgepedia.org/hi/books)

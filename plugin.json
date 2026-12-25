@@ -2,23 +2,30 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "edgepedia",
   "displayName": "Edgepedia",
-  "version": "1.2.4",
-  "description": "Search and read Edgepedia, a free encyclopedia by Biostate AI with citations across 521,000+ articles in 31 languages. No API key.",
+  "version": "1.3.0",
+  "description": "Search and read Edgepedia (521,000+ cited articles in 31 languages), Edgepedia Science (19,302 human genes), and Edgepedia Dictionary (645,000+ entries, 20 bilingual pairs). No API key.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Look up Mount Fuji on Edgepedia and cite its last eruption",
-    "How is Marie Curie connected to Mount Fuji on Edgepedia?",
-    "Search Edgepedia for quantum mechanics and read the article in Simplified Chinese"
+    "Define the Simplified Chinese idiom '怀璧其罪' in English using Edgepedia Dictionary",
+    "Look up the BRCA1 gene on Edgepedia Science and summarize its key facts",
+    "Give me a simple plain-language definition and synonyms for 'ephemeral' on Edgepedia Dictionary"
   ],
   "author": {
-    "name": "Biostate AI",
-    "url": "https://www.biostate.ai"
+    "name": "EdgePlat (Biostate AI)",
+    "url": "https://www.edgepedia.org"
   },
   "homepage": "https://www.edgepedia.org/developers",
   "repository": "https://github.com/EdgePlat/edgepedia-mcp",
   "license": "MIT",
   "keywords": [
     "encyclopedia",
+    "dictionary",
+    "science",
+    "genes",
+    "multilingual-dictionary",
+    "bilingual-dictionary",
+    "dictionary-api",
     "reference",
     "knowledge",
     "citations",

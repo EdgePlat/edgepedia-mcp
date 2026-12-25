@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.edgechat/edgepedia",
   "title": "Edgepedia",
-  "description": "Search and read Edgepedia, a free and growing encyclopedia with citations. No key.",
-  "version": "1.2.4",
+  "description": "Free encyclopedia (521k+ articles, 31 langs), 19k human genes, and 645k-entry dictionary. No key.",
+  "version": "1.3.0",
   "websiteUrl": "https://www.edgepedia.org/developers",
   "repository": {
     "url": "https://github.com/EdgePlat/edgepedia-mcp",
@@ -24,7 +24,7 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "ai.edgechat/tools-sha256": "430cc00e278b0bc111efd5410363769d2509ef5ae3378a8f7296ef4d33fc344f"
+      "ai.edgechat/tools-sha256": "c7cb6351a02998a97ea8495e3b1679ac5bd3a1a3d3dc7a99f8426da49b46b801"
     }
   }
 }

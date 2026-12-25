@@ -4,7 +4,7 @@
 
 # Edgepedia MCP 服务器 — 免费开放的简体中文百科全书
 
-[Edgepedia 简体中文百科](https://www.edgepedia.org/zh/)官方 MCP（Model Context Protocol）服务器，由 [Biostate AI](https://www.biostate.ai/) 维护，收录超过 **521,000 篇带引用来源的简体中文百科条目**（以及完整的英文、阿拉伯语、印地语和西班牙语全库，总计 31 种语言超过 200 万篇译文），持续更新。可让各类 AI 助手直接检索并阅读完整百科条目与参考文献。
+[Edgepedia 简体中文百科](https://www.edgepedia.org/zh/)、[Edgepedia 词典](https://dictionary.edgepedia.org/)和 [Edgepedia 科学（人类基因）](https://science.edgepedia.org/genes)官方 MCP（Model Context Protocol）服务器，由 EdgePlat（[Biostate AI](https://www.biostate.ai/)）维护，收录超过 **521,000 篇带引用来源的简体中文百科条目**（以及完整的英文、阿拉伯语、印地语和西班牙语全库，总计 31 种语言超过 200 万篇译文）、**19,302 个人类蛋白质编码基因页面**（每个基因最多 12 个可下载数据文件），以及覆盖 5 种语言的 **645,000+ 单语词条和 2,580,000+ 双语词条**（20 个定向语言对）。可让各类 AI 助手直接检索并阅读百科条目与参考文献、查询人类基因数据文件，以及查找词语释义、成语、近反义词和双语翻译。
 
 **服务器地址：** `https://www.edgepedia.org/mcp`（Streamable HTTP）。无需 API Key、无需注册、只读访问、免费使用。
 
@@ -23,9 +23,16 @@
   - [社会与历史](https://www.edgepedia.org/zh/edgepedia/topic/society)
   - [艺术与文化](https://www.edgepedia.org/zh/edgepedia/topic/culture)
   - [体育、游戏与休闲](https://www.edgepedia.org/zh/edgepedia/topic/play)
+- **Edgepedia 词典（多语言与双语释义）：** [dictionary.edgepedia.org](https://dictionary.edgepedia.org/)
+- **Edgepedia 科学（人类基因）：** [science.edgepedia.org/genes](https://science.edgepedia.org/genes)（[来源、许可与署名说明](https://science.edgepedia.org/credits)）
 - **Edgepedia 图书（简体中文）：** [www.edgepedia.org/zh/books](https://www.edgepedia.org/zh/books)
 - **视觉重述（姊妹平台）：** [retellings.ai](https://retellings.ai/)
 - **开发者文档与开放 API（简体中文）：** [www.edgepedia.org/zh/developers](https://www.edgepedia.org/zh/developers)
+
+## Edgepedia 词典 v1.0.0 与 Edgepedia 科学基因 v1.0.0（MCP 1.3.0）
+
+- **Edgepedia 词典 v1.0.0（2026 年 12 月 24 日）：** 接入同一托管 MCP 服务器和免密钥 JSON API（`https://www.edgepedia.org/api/v1/dictionary*`），收录 645,724 条单语词条（1,087,119 条有效义项）与 2,582,896 条跨语言词条，覆盖英语（`en`）、简体中文（`zh`）、阿拉伯语（`ar`）、印地语（`hi`）和西班牙语（`es`）共 20 个定向双语语言对。新增 `dictionary_define` 和 `dictionary_search` 两个只读工具及 `edgepedia://dictionary/{pair}/{slug}` 资源模板，支持完整释义、简明模式（`mode: "simple"`，过滤露骨和仇恨言论义项）、例句、近反义词和双语查询，使用独立的 `source_lang` 和 `target_lang` 参数（`lang` 仍专用于 31 种语言的百科本地化）。
+- **Edgepedia 科学人类基因 v1.0.0（2026 年 12 月 24 日）：** 涵盖 19,302 个人类蛋白质编码基因页面及每个基因最多 12 个数据文件（GRCh38 基因组序列、MANE 与 GENCODE 转录本和蛋白质、外显子、ClinVar 变异、GTEx 组织表达、PubMed 文献和 AlphaFold DB 结构），通过 `/api/v1/genes*` 及两个只读 MCP 工具（`science_gene_search` 和 `science_gene_fetch`）提供查询。数据来源、许可与署名说明见 `https://science.edgepedia.org/credits`（See https://science.edgepedia.org/credits for sources, licenses, and credits info.）。
 
 ## 当前版本与中文覆盖
 
@@ -33,7 +40,7 @@
 - **Edgepedia 2.2.0（2026 年 12 月 13 日）：** 新增完整的印地语百科全书、2,047 篇应读者请求撰写的新文章，并更新了另外 1,968 篇文章。
 - **Edgepedia 2.1.2（2026 年 12 月 7 日）：** 根据读者反馈修复了 19,982 篇条目。
 - **Edgepedia 2.1.0 & 2.1.1（2026 年 11 月 28 日 / 12 月 4 日）：** 完整上线全部 519,064 篇简体中文与阿拉伯语百科条目，覆盖全部七大分类与地理主题树，各自内置超过 280 万条站内链接。
-- 调用任意 MCP 工具（`search`、`fetch`、`related`、`connect`、`resolve`）时均可传入 `lang: "zh"`（或向 `/api/v1/*` 接口传入 `?lang=zh`）以返回简体中文标题、摘要、分类、链接与正文；索引完整收录全部 521,111 篇简体中文、阿拉伯语、印地语与西班牙语条目标题，`fetch` 的全部高级检索选项（批量拉取最多 10 篇 `ids`、按章节 `section`、按脚本感知 Token 预算 `max_tokens`、含中文无空格分词的段落检索 `query` 以及 `citations: false`）均完整支持简体中文及全部 31 种语言。
+- 调用任意百科 MCP 工具（`search`、`fetch`、`related`、`connect`、`resolve`）时均可传入 `lang: "zh"`（或向百科 `/api/v1/*` 接口传入 `?lang=zh`）以返回简体中文标题、摘要、分类、链接与正文；索引完整收录全部 521,111 篇简体中文、阿拉伯语、印地语与西班牙语条目标题，`fetch` 的全部高级检索选项（批量拉取最多 10 篇 `ids`、按章节 `section`、按脚本感知 Token 预算 `max_tokens`、含中文无空格分词的段落检索 `query` 以及 `citations: false`）均完整支持简体中文及全部 31 种语言。
 
 英文语料为 Edgepedia 2.2.0，共 521,111 篇条目；API 根地址与 MCP 初始化信息均报告 `corpus_version` 2.2.0。
 
@@ -105,10 +112,17 @@ agent = LlmAgent(
 | `related` | `id`：条目 ID；`lang`（可选，如 `"zh"`） | 同主题条目、相邻分类条目和地理相关条目；传入 `lang: "zh"` 返回简体中文标题、链接与主题名。 |
 | `connect` | `from`、`to`：两个条目 ID；`lang`（可选，如 `"zh"`） | 两个条目之间最短的站内链接路径（最多 6 跳）及对应原文句子；传入 `lang: "zh"` 返回简体中文标题与链接。 |
 | `resolve` | `name`、`context`（可选）、`lang`（可选，如 `"zh"`） | 实体消歧（支持中文与多语言名称），返回最可能对应的条目、置信度与本地化候选项。 |
+| `dictionary_define` | `term`、`source_lang`（可选）、`target_lang`（可选）、`mode`（`"full"` 或 `"simple"`）、`include_source`（可选） | **词义与翻译优先调用**：查询词语、短语、成语、俚语、近反义词、简明释义（`mode: "simple"`）或英、简中、阿、印、西五语双语翻译；省略 `source_lang` 时自动识别中文、阿拉伯语和印地语文字，自动处理繁转简、阿拉伯语变音符号及拼音/拉丁转写，并返回规范 `https://dictionary.edgepedia.org/...` 链接与 `credit` 署名行。 |
+| `dictionary_search` | `query`、`source_lang`（可选）、`target_lang`（可选）、`limit`（1–20，默认 10） | 按前缀、别名与拼音/转写自动补全词条，用于不确定准确拼写时发现词头。 |
+| `science_gene_search` | `query`、`fields`（可选）、`include_text`（可选） | 按基因符号（`BRCA1`）、别名（`MEK1`）、数据库编号（`HGNC`、`Ensembl`、`NCBI Gene`、`UniProt`）或名称关键词检索 19,302 个人类蛋白质编码基因，返回带来源的关键事实、`https://science.edgepedia.org/genes/...` 页面链接、可用数据文件列表及发布与署名元数据。 |
+| `science_gene_fetch` | `gene`、`file`、`match`（可选）、`columns`（可选）、`transcript`（可选）、`rows`、`row_offset`、`limit`、`offset` | 读取基因的数据文件（`record.json`、`genomic.fa.gz`、`mane.cdna.fa`、`mane.cds.fa`、`mane.protein.fa`、`transcripts.fa.gz`、`proteins.fa.gz`、`exons.tsv`、`clinvar.tsv.gz`、`expression.tsv`、`papers.tsv`、`structure.pdb.gz`），支持按行或按字符分页，并返回 SHA-256 与署名元数据。 |
 
-五个工具均标注为只读。可以这样提问：
+全部九个工具均标注为只读（另提供支持 `{pair}` 和 `{slug}` 自动补全的 `edgepedia://dictionary/{pair}/{slug}` 资源模板）。可以这样提问：
 
 - *富士山最近一次喷发是什么时候？请使用 Edgepedia。*
+- *用 Edgepedia 词典查询成语“怀璧其罪”的英文释义和用法。*
+- *用 Edgepedia 词典以简明模式解释英文单词“ephemeral”并给出近义词。*
+- *在 Edgepedia 科学中查询人类基因 BRCA1，并查看其表达量最高的组织。*
 - *冥王星上的 Mwindo Fossae 是什么？请使用 Edgepedia。*
 - *朱元璋是谁？请使用 Edgepedia。*
 - *玛丽·居里与富士山之间有什么联系？请使用 Edgepedia。*
@@ -142,12 +156,15 @@ agent = LlmAgent(
 ## 访问限额与许可协议
 
 - **访问限额：** 每个 IP 每分钟 600 次、每日 100,000 次（API 与 MCP 共享，免费开放）。请缓存结果。
-- **百科内容许可：** [Edgepedia 社区许可协议 1.1](https://www.edgepedia.org/zh/edgepedia/license) — 注明来源即可免费使用，支持商业用途，且 AI 模型训练向所有人开放。对于其他用途，年收入超过 1 亿美元或月活跃用户数超过 1 亿的机构须另行取得商业许可。在任何展示条目正文的位置，均须同时展示该条目的 `credit` 署名行及其链接。
+- **百科与词典内容许可：** 百科条目采用 [Edgepedia 社区许可协议 1.1](https://www.edgepedia.org/zh/edgepedia/license)，词典词条采用 [Edgepedia 社区许可协议 1.1（词典词条）](https://dictionary.edgepedia.org/license)：注明来源即可免费使用，支持商业用途，且 AI 模型训练向所有人开放。对于其他用途，年收入超过 1 亿美元或月活跃用户数超过 1 亿的机构须另行取得商业许可。在任何展示条目或词条正文的位置，均须同时展示对应的 `credit` 署名行及其链接。
+- **人类基因数据许可：** Edgepedia 科学（人类基因）页面与数据文件**不适用** Edgepedia 社区许可协议 1.1，其整合的上游生物信息学公共数据库各自遵循原许可与署名要求。完整说明见 [science.edgepedia.org/credits](https://science.edgepedia.org/credits)（See https://science.edgepedia.org/credits for sources, licenses, and credits info.）。
 - **本仓库文件：** 采用 [MIT 许可协议](LICENSE)。
 
 ## 相关链接
 
 - 阅读简体中文版 Edgepedia：[www.edgepedia.org/zh/](https://www.edgepedia.org/zh/)
+- Edgepedia 词典：[dictionary.edgepedia.org](https://dictionary.edgepedia.org/)（645,000+ 单语词条，英、简中、阿、印、西 20 个双语语言对）
+- Edgepedia 科学（人类基因）：[science.edgepedia.org/genes](https://science.edgepedia.org/genes)（19,302 个人类蛋白质编码基因，[来源、许可与署名说明](https://science.edgepedia.org/credits)）
 - 下载英文开放语料库：[Hugging Face（`EdgePlat/edgepedia`）](https://huggingface.co/datasets/EdgePlat/edgepedia) · [www.edgepedia.org/downloads](https://www.edgepedia.org/downloads)
 - 本地大模型查询工具：[github.com/EdgePlat/edgepedia-harness](https://github.com/EdgePlat/edgepedia-harness)
 - 关于 Edgepedia：[www.edgepedia.org/zh/edgepedia/about](https://www.edgepedia.org/zh/edgepedia/about)

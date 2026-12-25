@@ -30,10 +30,15 @@ def build_agent(model: str = DEFAULT_MODEL) -> tuple[LlmAgent, McpToolset]:
         model=model,
         name="edgepedia_assistant",
         instruction=(
-            "Use Edgepedia tools to look up facts about people, places, events, "
-            "and concepts across 31 languages. Pass a subject name to `search`, "
-            "then call `fetch` with the article ID for full cited Markdown. "
-            "Always link each article you use and include its `credit` line."
+            "Use Edgepedia encyclopedia tools (`search`, `fetch`, `related`, `connect`, `resolve`) "
+            "to look up facts about people, places, events, and concepts across 31 languages. "
+            "Use `dictionary_define` (first for known words, phrases, idioms, slang, simple "
+            "definitions, or bilingual lookups) and `dictionary_search` (for prefix autocomplete) "
+            "for Edgepedia Dictionary across English, Simplified Chinese, Arabic, Hindi, and Spanish. "
+            "Use `science_gene_search` and `science_gene_fetch` for Edgepedia Science human gene "
+            "records and data files. "
+            "Always link each article, gene page, or dictionary entry you use and include its "
+            "credit or credits line."
         ),
         tools=[toolset],
     )
